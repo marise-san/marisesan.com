@@ -1,0 +1,68 @@
+# marisesan.com
+
+## Projeto
+Site pessoal e portfólio de Marise Santana, em português (raiz) e inglês
+(`/en/`). O repositório público também é portfólio: mostra o processo com
+specs, PRs, hooks e CI. Fonte da verdade: `docs/specs/0000-projeto.md`.
+Marcos v0.1 a v1.0 descritos lá; entregue só o marco em andamento.
+
+## Stack
+Astro estático, TypeScript strict e zero JavaScript no navegador (JSON-LD é
+a única exceção). Motivos e alternativas: `docs/adr/0001-stack.md`. Qualquer
+script exige um novo ADR. O Astro entra na v0.2.
+
+## Pastas
+- `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
+  `docs/specs/modelo.md`.
+- `docs/adr/`: decisões questionáveis.
+- `docs/ai-log.md`: erros reais da IA e o que passou a evitá-los.
+- `.githooks/`: hook de pre-commit com gitleaks.
+- `.github/`: workflow `secrets` e modelo de PR.
+- `.claude/settings.json`: permissões do agente.
+
+## Comandos
+- Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
+- Verificar o stage como o hook: `gitleaks git --pre-commit --staged --redact`
+- Verificar o histórico como o CI: `gitleaks git --redact .`
+- gitleaks fora do PATH no Windows (instalado pelo winget), no Bash:
+  `export PATH="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe:$PATH"`
+
+## Fluxo
+1. Mostrar a spec no chat, a partir do modelo, e esperar a aprovação de
+   Marise antes de criar qualquer arquivo ou issue.
+2. Issue, só com ok explícito.
+3. Branch; a spec é o primeiro commit, a implementação vem depois.
+4. Push e PR só com ok explícito, usando o modelo de PR. Marcar um critério
+   só depois de verificá-lo.
+5. CI verde. Merge sempre feito por Marise, com merge commit (sem squash).
+6. Cada marco termina com uma tag, também com ok explícito.
+
+O ok vale para a funcionalidade em que foi dado, não para as seguintes.
+
+## Padrões
+- Documentação, specs e commits em português; código em inglês; README com
+  resumo em inglês.
+- Commits convencionais, com `Co-Authored-By` do Claude quando houver.
+- Specs com até uma página: por quê, o quê, critérios de aceite.
+- Processo proporcional: skill, subagente ou ADR só quando a tarefa se
+  repete ou a decisão é questionável.
+- O que pode ser verificado por máquina vai para hook ou CI.
+- Nada de configuração que não roda.
+- Apontar conflitos entre um pedido e a spec 0000 antes de implementar.
+- Ao ser corrigido: registrar em `docs/ai-log.md` e propor a regra, o hook
+  ou a skill que evita a repetição.
+
+## Restrições
+- Nunca executar `ssh`, `scp`, `sftp`, `rsync`, force push nem `gh pr merge`,
+  e nunca ler `.env`. Nunca executar comandos no servidor: mostrar o comando,
+  o efeito e o rollback para Marise executar.
+- Repositório público, commits permanentes: sem segredos, IP, usuário,
+  portas, caminhos do servidor, topologia ou nomes de outros serviços. A
+  infraestrutura e outros projetos de Marise não entram em arquivo, commit,
+  issue ou PR.
+- Histórico sem reescrita. Segredo vazado: revogar e avisar Marise.
+- Trabalhos em empresas: só arquitetura e decisões; sem código, comandos
+  internos, nomes de colegas ou detalhes operacionais.
+- Tom de currículo: fatos e verbos concretos, sem slogans nem autopromoção.
+- Números só do build, do CI ou informados por Marise.
+- Actions de terceiros fixadas por SHA, com permissões mínimas.
