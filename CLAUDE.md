@@ -24,7 +24,8 @@ script exige um novo ADR. O Astro entra na v0.2.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
 - Verificar o stage como o hook: `gitleaks git --pre-commit --staged --redact`
 - Verificar o histórico como o CI: `gitleaks git --redact .`
-- gitleaks fora do PATH no Windows (instalado pelo winget), no Bash:
+- Se o gitleaks não estiver no PATH da sessão (Windows, instalado pelo winget
+  depois que o terminal foi aberto), no Bash:
   `export PATH="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe:$PATH"`
 
 ## Fluxo
