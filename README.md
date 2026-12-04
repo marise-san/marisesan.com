@@ -1,0 +1,89 @@
+# marisesan.com
+
+Site pessoal e portfólio de Marise Santana, desenvolvedora de software
+full-stack. O site apresenta trabalhos em três áreas (software, software com
+IA e produtos de IA), em português e inglês.
+
+O repositório também faz parte do portfólio. Ele mostra um projeto conduzido
+desde o início com contexto para agentes de código, specs, padrões e
+verificação automatizada. O desenvolvimento é feito com Claude Code: a IA
+escreve a maior parte do código; decisões, conteúdo, padrões, revisão e
+verificação são de Marise.
+
+*English summary [below](#english-summary).*
+
+## Estado atual
+Marco atual: v0.1 (Fundação), com o contexto do projeto, o processo e a
+varredura de segredos. O site ainda não existe: o Astro, os tokens e o design
+system entram na v0.2. Todos os marcos estão na
+[spec do projeto](docs/specs/0000-projeto.md).
+
+## Como o projeto é conduzido
+1. Cada funcionalidade começa por uma spec curta em [`docs/specs/`](docs/specs/),
+   escrita a partir do [modelo](docs/specs/modelo.md) e aprovada antes do código.
+2. Uma issue registra a funcionalidade. Na branch, a spec é o primeiro commit.
+3. O PR segue o [modelo de PR](.github/pull_request_template.md), com cada
+   critério de aceite marcado só depois de verificado.
+4. Com o CI verde e a revisão de Marise, o PR entra por merge commit, que
+   preserva a spec antes do código no histórico.
+5. Cada marco termina com uma tag.
+
+Arquivos que orientam o trabalho:
+- [`docs/specs/0000-projeto.md`](docs/specs/0000-projeto.md): escopo,
+  restrições e marcos.
+- [`CLAUDE.md`](CLAUDE.md): contexto carregado pelo agente em cada sessão.
+- [`.claude/settings.json`](.claude/settings.json): o que o agente não pode
+  executar ou ler, e o que precisa de confirmação.
+- [`docs/adr/`](docs/adr/): decisões questionáveis, como a
+  [stack](docs/adr/0001-stack.md).
+- [`docs/ai-log.md`](docs/ai-log.md): erros reais da IA, como foram pegos e o
+  que passou a evitá-los.
+
+## Estrutura
+| Caminho | Conteúdo |
+|---|---|
+| [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
+| [`docs/adr/`](docs/adr/) | registros de decisão |
+| [`docs/ai-log.md`](docs/ai-log.md) | registro de erros da IA |
+| [`.githooks/`](.githooks/) | hook de pre-commit |
+| [`.github/`](.github/) | workflow de CI e modelo de PR |
+| [`.claude/`](.claude/) | permissões do agente |
+
+## Verificações
+- **Pre-commit:** o [hook](.githooks/pre-commit) roda o gitleaks no conteúdo
+  em stage e barra o commit se encontrar um segredo ou se o gitleaks não
+  estiver instalado. Para ativar em um clone:
+  `git config core.hooksPath .githooks`
+- **CI:** o [workflow `secrets`](.github/workflows/secrets.yml) verifica todo
+  o histórico em cada PR e em cada push na `main`, com o gitleaks em versão e
+  checksum fixos. O merge na `main` exige esse check verde.
+
+## Licença
+O código, as configurações e a documentação do processo estão sob a
+[licença MIT](LICENSE): a estrutura pode ser reutilizada.
+
+Os dados pessoais e o conteúdo do site não estão cobertos pela MIT: textos de
+apresentação e trajetória, currículo, fotos e identidade visual. Todos os
+direitos reservados.
+
+## English summary
+Personal website and portfolio of Marise Santana, a full-stack software
+developer, in Portuguese and English. The repository is part of the
+portfolio: it shows a project run from the start with context for coding
+agents, specs, standards and automated checks. Development is done with
+Claude Code; the AI writes most of the code, while decisions, content,
+standards, review and verification are Marise's.
+
+Each feature starts from a short spec in [`docs/specs/`](docs/specs/),
+approved before any code, and arrives through a pull request merged with a
+merge commit. Each milestone ends with a tag. Project scope and milestones:
+[`docs/specs/0000-projeto.md`](docs/specs/0000-projeto.md). Agent context:
+[`CLAUDE.md`](CLAUDE.md). Stack decision: [`docs/adr/0001-stack.md`](docs/adr/0001-stack.md).
+AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
+gitleaks on pre-commit and in CI.
+
+Current milestone: v0.1 (Foundation). The site itself starts in v0.2.
+
+License: code, configuration and process documentation under the
+[MIT License](LICENSE). Personal data and site content (texts, résumé,
+photos and visual identity) are not covered: all rights reserved.
