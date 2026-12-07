@@ -15,18 +15,20 @@ código; Markdown não é formatado.
 
 ## Pastas
 - `src/pages/`: páginas do site.
+- `scripts/`: checagens do build (`check-no-js.mjs`).
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
 - `docs/adr/`: decisões questionáveis.
 - `docs/ai-log.md`: erros reais da IA e o que passou a evitá-los.
 - `.githooks/`: hook de pre-commit com gitleaks.
-- `.github/`: workflow `secrets` e modelo de PR.
+- `.github/`: workflows `ci` e `secrets`, e modelo de PR.
 - `.claude/settings.json`: permissões do agente e hooks.
 - `.claude/hooks/`: formata cada arquivo editado com o Prettier e, ao fim do
   turno com código editado, roda `npm run check`; erro volta ao agente.
 
 ## Comandos
-- Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`.
+- Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`
+  (falha se houver JavaScript no `dist/`).
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
@@ -75,3 +77,6 @@ O ok vale para a funcionalidade em que foi dado, não para as seguintes.
 - Tom de currículo: fatos e verbos concretos, sem slogans nem autopromoção.
 - Números só do build, do CI ou informados por Marise.
 - Actions de terceiros fixadas por SHA, com permissões mínimas.
+- Mudança de configuração no GitHub (ruleset, ajustes do repositório): partir
+  do JSON atual devolvido pela API, mostrar o comando a Marise antes e
+  comparar o antes e o depois campo a campo.
