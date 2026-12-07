@@ -48,7 +48,7 @@ Arquivos que orientam o trabalho:
 | [`docs/ai-log.md`](docs/ai-log.md) | registro de erros da IA |
 | [`.githooks/`](.githooks/) | hook de pre-commit |
 | [`.github/`](.github/) | workflow de CI e modelo de PR |
-| [`.claude/`](.claude/) | permissões do agente |
+| [`.claude/`](.claude/) | permissões e hooks do agente |
 
 ## Como rodar
 Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
@@ -64,6 +64,10 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 | `npm run format:check` | confere a formatação sem alterar arquivos |
 
 ## Verificações
+- **Hooks do agente:** cada arquivo editado pelo Claude Code é formatado com
+  o [Prettier](.claude/hooks/format.mjs); ao fim de um turno com código
+  editado, a [checagem de tipos](.claude/hooks/typecheck.mjs) roda e, se
+  falhar, o agente precisa corrigir antes de encerrar.
 - **Pre-commit:** o [hook](.githooks/pre-commit) roda o gitleaks no conteúdo
   em stage e barra o commit se encontrar um segredo ou se o gitleaks não
   estiver instalado. Para ativar em um clone:

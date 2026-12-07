@@ -21,7 +21,9 @@ código; Markdown não é formatado.
 - `docs/ai-log.md`: erros reais da IA e o que passou a evitá-los.
 - `.githooks/`: hook de pre-commit com gitleaks.
 - `.github/`: workflow `secrets` e modelo de PR.
-- `.claude/settings.json`: permissões do agente.
+- `.claude/settings.json`: permissões do agente e hooks.
+- `.claude/hooks/`: formata cada arquivo editado com o Prettier e, ao fim do
+  turno com código editado, roda `npm run check`; erro volta ao agente.
 
 ## Comandos
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`.
