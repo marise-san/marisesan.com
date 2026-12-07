@@ -9,9 +9,12 @@ Marcos v0.1 a v1.0 descritos lá; entregue só o marco em andamento.
 ## Stack
 Astro estático, TypeScript strict e zero JavaScript no navegador (JSON-LD é
 a única exceção). Motivos e alternativas: `docs/adr/0001-stack.md`. Qualquer
-script exige um novo ADR. O Astro entra na v0.2.
+script exige um novo ADR. Node 26 e npm; dependências em versões exatas.
+TypeScript 6 (o `@astrojs/check` ainda não aceita o 7). Prettier só no
+código; Markdown não é formatado.
 
 ## Pastas
+- `src/pages/`: páginas do site.
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
 - `docs/adr/`: decisões questionáveis.
@@ -21,6 +24,9 @@ script exige um novo ADR. O Astro entra na v0.2.
 - `.claude/settings.json`: permissões do agente.
 
 ## Comandos
+- Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`.
+- Tipos: `npm run check`. Formatação: `npm run format` e
+  `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
 - Verificar o stage como o hook: `gitleaks git --pre-commit --staged --redact`
 - Verificar o histórico como o CI: `gitleaks git --redact .`

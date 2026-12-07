@@ -13,9 +13,9 @@ verificação são de Marise.
 *English summary [below](#english-summary).*
 
 ## Estado atual
-Marco atual: v0.1 (Fundação), com o contexto do projeto, o processo e a
-varredura de segredos. O site ainda não existe: o Astro, os tokens e o design
-system entram na v0.2. Todos os marcos estão na
+Marco atual: v0.2 (Base técnica e design system). A v0.1 entregou o contexto
+do projeto, o processo e a varredura de segredos. O projeto Astro já compila;
+os tokens e o design system ainda estão em andamento. Todos os marcos estão na
 [spec do projeto](docs/specs/0000-projeto.md).
 
 ## Como o projeto é conduzido
@@ -42,12 +42,26 @@ Arquivos que orientam o trabalho:
 ## Estrutura
 | Caminho | Conteúdo |
 |---|---|
+| [`src/pages/`](src/pages/) | páginas do site |
 | [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
 | [`docs/adr/`](docs/adr/) | registros de decisão |
 | [`docs/ai-log.md`](docs/ai-log.md) | registro de erros da IA |
 | [`.githooks/`](.githooks/) | hook de pre-commit |
 | [`.github/`](.github/) | workflow de CI e modelo de PR |
 | [`.claude/`](.claude/) | permissões do agente |
+
+## Como rodar
+Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
+
+| Comando | O que faz |
+|---|---|
+| `npm ci` | instala as dependências do lockfile |
+| `npm run dev` | servidor local de desenvolvimento |
+| `npm run build` | gera o site estático em `dist/` |
+| `npm run preview` | serve o build localmente |
+| `npm run check` | checa os tipos |
+| `npm run format` | formata o código com o Prettier |
+| `npm run format:check` | confere a formatação sem alterar arquivos |
 
 ## Verificações
 - **Pre-commit:** o [hook](.githooks/pre-commit) roda o gitleaks no conteúdo
@@ -82,7 +96,9 @@ merge commit. Each milestone ends with a tag. Project scope and milestones:
 AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
 gitleaks on pre-commit and in CI.
 
-Current milestone: v0.1 (Foundation). The site itself starts in v0.2.
+Current milestone: v0.2 (Technical base and design system). The site is a
+static Astro build with strict TypeScript and no client-side JavaScript; run
+it with `npm ci` and `npm run dev` (Node 26).
 
 License: code, configuration and process documentation under the
 [MIT License](LICENSE). Personal data and site content (texts, résumé,
