@@ -24,20 +24,20 @@ deixar texto ilegível sem que o build avise.
   primitivo direto.
 - **Script em TypeScript:** o Node 26 roda `.ts` sem compilação, e o
   `astro check` confere os tipos.
-- **Cores** (contraste contra o fundo e a superfície):
+- **Cores** (contraste contra o fundo e a superfície, truncado em uma casa):
 
 | Token | Cor | Contraste |
 |---|---|---|
 | Fundo da página | `#F6F7F9` | — |
 | Superfície | `#FFFFFF` | — |
 | Texto | `#15171C` | 16,7 / 17,9 |
-| Texto secundário | `#4B5260` | 7,3 / 7,9 |
-| Borda de controle | `#7B8291` | 3,6 / 3,9 |
+| Texto secundário | `#4B5260` | 7,3 / 7,8 |
+| Borda de controle | `#7B8291` | 3,5 / 3,8 |
 | Divisor (decorativo) | `#D6DAE1` | — |
 | Foco | `#00687A` | 6,0 / 6,4 |
 | Software: neon / texto | `#00E1F0` / `#00687A` | — / 6,0 / 6,4 |
-| Software com IA: neon / texto | `#FF2BD1` / `#A1127E` | — / 6,8 / 7,2 |
-| Produtos de IA: neon / texto | `#FFE500` / `#7A5C00` | — / 5,8 / 6,3 |
+| Software com IA: neon / texto | `#FF2BD1` / `#A1127E` | — / 6,7 / 7,2 |
+| Produtos de IA: neon / texto | `#FFE500` / `#7A5C00` | — / 5,8 / 6,2 |
 
 ## Critérios de aceite
 1. `npm run build` passa com a paleta acima.
