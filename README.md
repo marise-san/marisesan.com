@@ -45,6 +45,7 @@ Arquivos que orientam o trabalho:
 | Caminho | Conteúdo |
 |---|---|
 | [`src/pages/`](src/pages/) | páginas do site |
+| [`src/design/`](src/design/) | tokens de design e cálculo de contraste |
 | [`scripts/`](scripts/) | checagens do build |
 | [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
 | [`docs/adr/`](docs/adr/) | registros de decisão |
@@ -60,7 +61,7 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 |---|---|
 | `npm ci` | instala as dependências do lockfile |
 | `npm run dev` | servidor local de desenvolvimento |
-| `npm run build` | gera o site estático em `dist/` e confere que não há JavaScript |
+| `npm run build` | confere o contraste, gera o site estático em `dist/` e confere que não há JavaScript |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
 | `npm run format` | formata o código com o Prettier |
@@ -75,6 +76,11 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   em stage e barra o commit se encontrar um segredo ou se o gitleaks não
   estiver instalado. Para ativar em um clone:
   `git config core.hooksPath .githooks`
+- **Contraste:** cada cor de texto, borda de controle ou foco declara nos
+  [tokens](src/design/tokens.ts) os fundos em que é usada e o mínimo da WCAG
+  2.2 (4,5:1 para texto, 3:1 para texto grande e interface). O
+  `npm run build` começa pela [checagem](scripts/check-contrast.ts) e falha
+  com o par, o valor e o mínimo.
 - **Zero JavaScript:** o `npm run build` termina com uma
   [checagem](scripts/check-no-js.mjs) que falha se o `dist/` tiver arquivo
   `.js`, `<script>` (exceto JSON-LD), atributo `on*` ou URL `javascript:`.
@@ -107,7 +113,8 @@ merge commit. Each milestone ends with a tag. Project scope and milestones:
 [`CLAUDE.md`](CLAUDE.md). Stack decision: [`docs/adr/0001-stack.md`](docs/adr/0001-stack.md).
 AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
 gitleaks on pre-commit and in CI; CI also checks formatting, types and the
-build, which fails if any JavaScript reaches the output.
+build, which fails if a color pair is below the WCAG contrast minimum or if
+any JavaScript reaches the output.
 
 Current milestone: v0.2 (Technical base and design system). The site is a
 static Astro build with strict TypeScript and no client-side JavaScript; run
