@@ -1,5 +1,7 @@
 # marisesan.com
 
+[![CI](https://github.com/marise-san/marisesan.com/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marise-san/marisesan.com/actions/workflows/ci.yml)
+
 Site pessoal e portfólio de Marise Santana, desenvolvedora de software
 full-stack. O site apresenta trabalhos em três áreas (software, software com
 IA e produtos de IA), em português e inglês.
@@ -43,11 +45,12 @@ Arquivos que orientam o trabalho:
 | Caminho | Conteúdo |
 |---|---|
 | [`src/pages/`](src/pages/) | páginas do site |
+| [`scripts/`](scripts/) | checagens do build |
 | [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
 | [`docs/adr/`](docs/adr/) | registros de decisão |
 | [`docs/ai-log.md`](docs/ai-log.md) | registro de erros da IA |
 | [`.githooks/`](.githooks/) | hook de pre-commit |
-| [`.github/`](.github/) | workflow de CI e modelo de PR |
+| [`.github/`](.github/) | workflows de CI e modelo de PR |
 | [`.claude/`](.claude/) | permissões e hooks do agente |
 
 ## Como rodar
@@ -57,7 +60,7 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 |---|---|
 | `npm ci` | instala as dependências do lockfile |
 | `npm run dev` | servidor local de desenvolvimento |
-| `npm run build` | gera o site estático em `dist/` |
+| `npm run build` | gera o site estático em `dist/` e confere que não há JavaScript |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
 | `npm run format` | formata o código com o Prettier |
@@ -72,9 +75,14 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   em stage e barra o commit se encontrar um segredo ou se o gitleaks não
   estiver instalado. Para ativar em um clone:
   `git config core.hooksPath .githooks`
-- **CI:** o [workflow `secrets`](.github/workflows/secrets.yml) verifica todo
-  o histórico em cada PR e em cada push na `main`, com o gitleaks em versão e
-  checksum fixos. O merge na `main` exige esse check verde.
+- **Zero JavaScript:** o `npm run build` termina com uma
+  [checagem](scripts/check-no-js.mjs) que falha se o `dist/` tiver arquivo
+  `.js`, `<script>` (exceto JSON-LD), atributo `on*` ou URL `javascript:`.
+- **CI:** em cada PR e em cada push na `main`, dois workflows rodam. O
+  [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
+  a formatação, os tipos e o build. O [`secrets`](.github/workflows/secrets.yml)
+  verifica todo o histórico com o gitleaks em versão e checksum fixos. O
+  merge na `main` exige os dois checks verdes.
 
 ## Licença
 O código, as configurações e a documentação do processo estão sob a
@@ -98,7 +106,8 @@ merge commit. Each milestone ends with a tag. Project scope and milestones:
 [`docs/specs/0000-projeto.md`](docs/specs/0000-projeto.md). Agent context:
 [`CLAUDE.md`](CLAUDE.md). Stack decision: [`docs/adr/0001-stack.md`](docs/adr/0001-stack.md).
 AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
-gitleaks on pre-commit and in CI.
+gitleaks on pre-commit and in CI; CI also checks formatting, types and the
+build, which fails if any JavaScript reaches the output.
 
 Current milestone: v0.2 (Technical base and design system). The site is a
 static Astro build with strict TypeScript and no client-side JavaScript; run
