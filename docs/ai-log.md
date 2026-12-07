@@ -16,4 +16,16 @@ Uma seção por erro, da mais recente para a mais antiga:
 ```
 
 ## Registros
-Nenhum registro até o momento.
+
+### 2026-12-07: campo do ruleset trocado sem pedido
+
+- **Erro:** ao incluir o check `ci` no ruleset da `main` (spec 0009), a IA
+  escreveu à mão o JSON do `PUT`, que substitui a regra inteira, e omitiu o
+  campo `require_extra_approval_for_unattributed_changes`. O GitHub aplicou
+  o padrão `true` no lugar do `false` original. O valor foi restaurado com
+  um segundo `PUT` segundos depois, antes de qualquer merge.
+- **Como foi pego:** pela própria IA, ao ler a resposta da API, e informado
+  a Marise.
+- **Prevenção:** regra no [`CLAUDE.md`](../CLAUDE.md): mudança de
+  configuração no GitHub parte do JSON atual devolvido pela API, e o antes e
+  o depois são comparados campo a campo.

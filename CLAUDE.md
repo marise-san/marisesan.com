@@ -77,3 +77,6 @@ O ok vale para a funcionalidade em que foi dado, não para as seguintes.
 - Tom de currículo: fatos e verbos concretos, sem slogans nem autopromoção.
 - Números só do build, do CI ou informados por Marise.
 - Actions de terceiros fixadas por SHA, com permissões mínimas.
+- Mudança de configuração no GitHub (ruleset, ajustes do repositório): partir
+  do JSON atual devolvido pela API, mostrar o comando a Marise antes e
+  comparar o antes e o depois campo a campo.
