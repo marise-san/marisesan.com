@@ -1,19 +1,41 @@
 ---
 // Box with the top-right corner cut, and a border that follows the cut.
+// With accent, the cut corner is filled with --area-neon.
 interface Props {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  accent?: boolean;
 }
 
-const { size = "md" } = Astro.props;
+const { size = "md", accent = false } = Astro.props;
 ---
 
-<div class="chamfer" style={`--chamfer: var(--chamfer-${size})`}>
-  <div class="chamfer-inner">
-    <slot />
+<div
+  class:list={["wrapper", { accent }]}
+  style={`--chamfer: var(--chamfer-${size})`}
+>
+  <div class="chamfer">
+    <div class="chamfer-inner">
+      <slot />
+    </div>
   </div>
 </div>
 
 <style>
+  .wrapper {
+    position: relative;
+  }
+
+  .accent::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--chamfer) - var(--space-1));
+    height: calc(var(--chamfer) - var(--space-1));
+    background: var(--area-neon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
   .chamfer,
   .chamfer-inner {
     clip-path: polygon(
@@ -26,6 +48,7 @@ const { size = "md" } = Astro.props;
   }
 
   .chamfer {
+    height: 100%;
     padding: var(--border-width);
     background: var(--color-divider);
   }

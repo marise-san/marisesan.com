@@ -3,6 +3,7 @@
 // works. Sets --area-text and --area-neon for everything inside.
 import type { Area } from "../../content/home.ts";
 import { areas } from "../../design/tokens.ts";
+import AreaMark from "./AreaMark.astro";
 import WorkFeature from "./WorkFeature.astro";
 import WorkItem from "./WorkItem.astro";
 
@@ -21,7 +22,10 @@ const colors = areas[area.id];
   aria-labelledby={`${area.id}-title`}
   style={`--area-text: var(--color-${colors.text}); --area-neon: var(--color-${colors.neon})`}
 >
-  <h2 id={`${area.id}-title`}>{name}</h2>
+  <h2 id={`${area.id}-title`}>
+    <AreaMark />
+    {name}
+  </h2>
   <p class="summary">{area.summary}</p>
   <div class="featured">
     {area.featured.map((work) => (
@@ -39,6 +43,9 @@ const colors = areas[area.id];
 
 <style>
   h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
     margin-bottom: var(--space-2);
     padding-top: var(--space-3);
     border-top: var(--neon-line-width) solid var(--area-neon);

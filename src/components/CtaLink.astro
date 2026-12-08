@@ -1,6 +1,6 @@
 ---
-// Prominent link for the main action of a section. No clip-path here: it
-// would also clip the focus ring.
+// Prominent link for the main action of a section, filled in dark ink.
+// No clip-path here: it would also clip the focus ring.
 interface Props {
   href: string;
   /** Marks a link to one of Marise's own profiles (rel="me"). */
@@ -18,15 +18,15 @@ const { href, me = false } = Astro.props;
   .cta {
     display: inline-block;
     padding: var(--space-3) var(--space-5);
-    border: var(--border-width) solid var(--color-border-control);
-    background: var(--color-bg-surface);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
     font-family: var(--font-heading);
     font-weight: var(--font-weight-heading);
     text-decoration-line: none;
-    transition: border-color var(--duration-transition);
+    transition: background-color var(--duration-transition);
   }
 
   .cta:hover {
-    border-color: var(--color-text);
+    background: var(--color-bg-inverse-hover);
   }
 </style>

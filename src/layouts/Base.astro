@@ -47,6 +47,7 @@ const fontRoles = Object.entries(fonts).map(([role, token]) => ({
     <link rel="stylesheet" href="/tokens.css" />
   </head>
   <body>
+    <div class="progress" aria-hidden="true"></div>
     <a class="skip-link" href="#content">
       {t.skipToContent}
     </a>
@@ -162,6 +163,48 @@ const fontRoles = Object.entries(fonts).map(([role, token]) => ({
   main.container {
     padding-top: var(--space-6);
     padding-bottom: var(--space-8);
+  }
+
+  ::selection {
+    background: var(--color-bg-selection);
+    color: var(--color-text);
+  }
+
+  /* Reading progress, tied to scrolling; hidden where unsupported. */
+  .progress {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .progress {
+        display: block;
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 1;
+        height: var(--progress-height);
+        background: linear-gradient(
+          90deg,
+          var(--color-neon-software) 0 33.33%,
+          var(--color-neon-ai-software) 33.33% 66.66%,
+          var(--color-neon-ai-products) 66.66% 100%
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: page-progress linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes page-progress {
+    to {
+      transform: scaleX(1);
+    }
   }
 
   main:focus {

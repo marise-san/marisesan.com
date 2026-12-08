@@ -14,9 +14,8 @@ interface Props {
 const { work } = Astro.props;
 ---
 
-<Chamfer>
+<Chamfer size="lg" accent>
   <article class="work" aria-labelledby={`work-${work.id}`}>
-    <div class="neon-line"></div>
     <div class="body">
       <h3 id={`work-${work.id}`}>{work.title}</h3>
       <p class="context">{work.context}</p>
@@ -55,15 +54,16 @@ const { work } = Astro.props;
 </Chamfer>
 
 <style>
-  .neon-line {
-    height: var(--neon-line-width);
-    background: var(--area-neon);
-  }
-
   .body {
     display: grid;
     gap: var(--space-4);
     padding: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .body {
+      padding: var(--space-6) var(--space-7);
+    }
   }
 
   .body > * {

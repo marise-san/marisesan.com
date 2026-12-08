@@ -103,6 +103,7 @@ Cada marco tem uma ou mais funcionalidades e termina com uma tag.
 ### v0.3 Conteúdo e página inicial
 - Contrato de conteúdo, textos, rotas e troca de idioma.
 - Seções, componentes de trabalho e diagramas só com HTML e CSS.
+- Acabamento visual da página inicial (animações só com CSS e desligadas com movimento reduzido).
 - Revisão de confidencialidade dos textos.
 - Skill `/novo-projeto` só se a tarefa se repetir.
 
