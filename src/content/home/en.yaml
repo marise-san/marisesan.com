@@ -8,6 +8,7 @@ hero:
     internal operations system. I also work with AI applied to software
     development and to products.
   linkedinLabel: LinkedIn
+  workLabel: See work
   profile:
     file: profile.yml
     command: cat profile.yml
@@ -26,6 +27,184 @@ hero:
         value: [Claude Code, Python, LLMs]
       - key: education
         value: [Systems Dev., MBA Gen AI]
+
+areas:
+  title: Areas of work
+  list:
+    - id: software
+      summary: >-
+        .NET, React and SQL Server, with architecture, testing, CI/CD and
+        infrastructure.
+      featured:
+        - id: credit-platform
+          title: Credit operations platform
+          context: Credimil, 2026 to present
+          summary: >-
+            Internal system that replaces a classic ASP legacy and is used by
+            approximately 130 operations staff. I am responsible for the
+            architecture, the code and the infrastructure.
+          points:
+            - Layered architecture following Clean Architecture, DDD and SOLID.
+            - Authentication with ASP.NET.
+            - CI/CD pipelines for staging and production.
+            - Publishing infrastructure on IIS and Azure.
+          tags: [.NET, C#, React, SQL Server, Azure, CI/CD]
+          diagrams:
+            - kind: pyramid
+              title: Tests
+              levels: [End-to-end, Integration, Unit]
+      items:
+        - id: leads-integration
+          title: Lead and customer service integration
+          context: Credimil
+          summary: >-
+            n8n flows receive leads by webhook, route them to customer service
+            and store them in the database, where they are matched against
+            operations data.
+          tags: [n8n, Webhooks, SQL]
+        - id: access-control
+          title: Hardware-integrated access control
+          context: Sete Tecnologia
+          summary: >-
+            Access control systems for the Pecém Industrial and Port Complex
+            (CIPP) and for cafeterias, integrated with turnstiles, biometric
+            readers, gates and truck scales. I also worked on a case
+            management system for city governments.
+          tags: [.NET, Integrations, Hardware]
+        - id: internal-erp
+          title: Internal ERP
+          context: Sete Tecnologia
+          summary: >-
+            I started the system's structure and designed the database for its
+            core entities, such as tasks and time tracking.
+          tags: [Data modeling, .NET, SQL Server]
+    - id: ai-software
+      summary: >-
+        Coding agents set up with the project's context: architecture,
+        conventions and tests.
+      featured:
+        - id: context-engineering
+          title: Context engineering for coding agents
+          context: Credimil
+          summary: >-
+            I set up Claude Code for the company's system, with plugins and
+            skills that give the agent the project's architecture, conventions
+            and testing standards.
+          points:
+            - >-
+              The setup allowed people without experience in the stack to
+              contribute to the system.
+            - Every change goes through code review before production.
+          tags: [Claude Code, Plugins, Skills, Code review]
+      items:
+        - id: this-site
+          title: marisesan.com
+          context: Personal project, 2026
+          summary: >-
+            Website and portfolio built with Claude Code from specs, hooks and
+            CI. The AI writes most of the code; decisions, review and
+            verification are mine. Color contrast and the absence of
+            JavaScript are checked in the build.
+          tags: [Claude Code, Astro, TypeScript, GitHub Actions]
+          link:
+            label: Site source code
+            href: https://github.com/marise-san/marisesan.com
+    - id: ai-products
+      summary: >-
+        Multi-agent systems, LLMs and machine learning applied to business
+        data.
+      featured:
+        - id: query-agent
+          title: Natural language data query agent
+          context: Sete Tecnologia
+          summary: >-
+            Multi-agent system that answers questions about a system's data: it
+            finds the relevant tables, generates and runs the T-SQL query and
+            analyzes the result in the context of the question.
+          points:
+            - >-
+              I built the metadata catalog (table and column descriptions)
+              indexed with Semantic Kernel Memory for semantic search.
+            - >-
+              Each step has an agent with its own role and model. SQL
+              generation uses a smaller, code-specialized model.
+            - >-
+              Isolated execution: a dedicated read-only user and database
+              policies that block write commands. Only the query result goes
+              back to the agents.
+            - Memory of the last five interactions to keep conversation context.
+          tags: [Semantic Kernel, DeepSeek Coder, MCP, T-SQL, Multi-agent]
+          diagrams:
+            - kind: flow
+              title: Architecture
+              steps:
+                - name: Question
+                  detail: Natural language
+                - name: Orchestrator
+                  detail: Semantic search over the table catalog
+                - name: SQL generation
+                  detail: DeepSeek Coder, T-SQL
+                - name: Execution
+                  detail: MCP server, read-only
+                - name: Analysis
+                  detail: Agent with business context
+        - id: argus
+          title: Argus
+          context: MBA in Generative AI project
+          summary: >-
+            Forensic audit support tool that identifies and explains likely
+            fraud in financial transactions, even with incomplete data.
+          principle:
+            label: Design principle
+            text: The AI explains, it does not decide. The final decision is the auditor's.
+          points:
+            - >-
+              The language model is only called when the auditor opens an
+              alert, which limits cost.
+            - >-
+              Individual transactions are not sent to the model API, only
+              aggregated results.
+            - Works without API access, using template answers.
+            - 20 automated tests and architecture documented with arc42.
+          tags: [Python, OpenAI, scikit-learn, Streamlit, pytest]
+          link:
+            label: Argus source code
+            href: https://github.com/marise-san/argus
+          diagrams:
+            - kind: flow
+              title: Pipeline
+              steps:
+                - name: Transactions
+                  detail: 100% of the data
+                - name: Statistics
+                  detail: Benford and Isolation Forest
+                - name: Alerts
+                  detail: Ranked, with evidence
+                - name: LLM
+                  detail: Explains the open alert
+                - name: Auditor
+                  detail: Decides
+      items:
+        - id: sentiment-analysis
+          title: Sentiment analysis with PySpark
+          context: MBA in Generative AI project
+          summary: >-
+            Distributed NLP pipeline that classifies product reviews, served
+            through a containerized REST API.
+          tags: [PySpark, FastAPI, Docker]
+          link:
+            label: Code
+            href: https://github.com/marise-san/amazon_reviews_analysis
+        - id: classification-api
+          title: API for a classification model
+          context: MBA in Generative AI project
+          summary: >-
+            Machine learning model exposed through an API, with strict input
+            validation, automated tests and a Docker image.
+          tags: [scikit-learn, FastAPI, Pydantic, pytest]
+          link:
+            label: Code
+            href: https://github.com/marise-san/mlops_final
 
 timeline:
   title: Experience and education

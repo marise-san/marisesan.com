@@ -1,0 +1,105 @@
+---
+// Featured work: summary, principle, points, diagrams, tags and link.
+// Colors come from --area-text and --area-neon, set by the area section.
+import type { FeaturedWork } from "../../content/home.ts";
+import Chamfer from "../Chamfer.astro";
+import Tags from "../Tags.astro";
+import Flow from "../diagrams/Flow.astro";
+import Pyramid from "../diagrams/Pyramid.astro";
+
+interface Props {
+  work: FeaturedWork;
+}
+
+const { work } = Astro.props;
+---
+
+<Chamfer>
+  <article class="work" aria-labelledby={`work-${work.id}`}>
+    <div class="neon-line"></div>
+    <div class="body">
+      <h3 id={`work-${work.id}`}>{work.title}</h3>
+      <p class="context">{work.context}</p>
+      <p class="summary">{work.summary}</p>
+      {work.principle && (
+        <p class="principle">
+          <strong>{work.principle.label}:</strong> {work.principle.text}
+        </p>
+      )}
+      {work.points && (
+        <ul class="points">
+          {work.points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      )}
+      {work.diagrams && (
+        <div class="diagrams">
+          {work.diagrams.map((diagram) =>
+            diagram.kind === "flow" ? (
+              <Flow diagram={diagram} />
+            ) : (
+              <Pyramid diagram={diagram} />
+            ),
+          )}
+        </div>
+      )}
+      <Tags items={work.tags} />
+      {work.link && (
+        <p class="link">
+          <a href={work.link.href}>{work.link.label}</a>
+        </p>
+      )}
+    </div>
+  </article>
+</Chamfer>
+
+<style>
+  .neon-line {
+    height: var(--neon-line-width);
+    background: var(--area-neon);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .body > * {
+    margin: 0;
+  }
+
+  h3 {
+    color: var(--area-text);
+  }
+
+  .context {
+    margin-top: calc(-1 * var(--space-3));
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+  }
+
+  .summary {
+    max-width: 44rem;
+  }
+
+  .principle {
+    padding-left: var(--space-4);
+    border-left: var(--neon-line-width) solid var(--area-neon);
+  }
+
+  .points {
+    max-width: 44rem;
+    padding-left: var(--space-5);
+  }
+
+  .points li + li {
+    margin-top: var(--space-2);
+  }
+
+  .diagrams {
+    display: grid;
+    gap: var(--space-5);
+  }
+</style>

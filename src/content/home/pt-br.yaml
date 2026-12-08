@@ -8,6 +8,7 @@ hero:
     do sistema interno da operação. Trabalho também com IA aplicada ao
     desenvolvimento de software e a produtos.
   linkedinLabel: LinkedIn
+  workLabel: Ver trabalhos
   profile:
     file: perfil.yml
     command: cat perfil.yml
@@ -26,6 +27,185 @@ hero:
         value: [Claude Code, Python, LLMs]
       - key: formacao
         value: [ADS, MBA IA Generativa]
+
+areas:
+  title: Áreas de atuação
+  list:
+    - id: software
+      summary: >-
+        .NET, React e SQL Server, com arquitetura, testes, CI/CD e
+        infraestrutura.
+      featured:
+        - id: credit-platform
+          title: Plataforma de operação de crédito
+          context: Credimil, 2026 até hoje
+          summary: >-
+            Sistema interno que substitui um legado em ASP clássico e é usado
+            por aproximadamente 130 pessoas da operação. Sou responsável pela
+            arquitetura, pelo código e pela infraestrutura.
+          points:
+            - Arquitetura em camadas seguindo Clean Architecture, DDD e SOLID.
+            - Autenticação com o ASP.NET.
+            - Pipelines de CI/CD para homologação e produção.
+            - Infraestrutura de publicação no IIS e no Azure.
+          tags: [.NET, C#, React, SQL Server, Azure, CI/CD]
+          diagrams:
+            - kind: pyramid
+              title: Testes
+              levels: [End-to-end, Integração, Unitários]
+      items:
+        - id: leads-integration
+          title: Integração de leads e atendimento
+          context: Credimil
+          summary: >-
+            Fluxos em n8n recebem leads por webhook, encaminham para o
+            atendimento e gravam no banco, onde são cruzados com os dados da
+            operação.
+          tags: [n8n, Webhooks, SQL]
+        - id: access-control
+          title: Controle de acesso integrado a hardware
+          context: Sete Tecnologia
+          summary: >-
+            Sistemas de controle de acesso para o Complexo Industrial e
+            Portuário do Pecém (CIPP) e para refeitórios, integrados a
+            catracas, leitores biométricos, cancelas e balanças. Também atuei
+            em um sistema de gestão de processos para prefeituras.
+          tags: [.NET, Integrações, Hardware]
+        - id: internal-erp
+          title: ERP interno
+          context: Sete Tecnologia
+          summary: >-
+            Iniciei a estrutura do sistema e modelei o banco de dados das
+            entidades centrais, como tarefas e horas trabalhadas.
+          tags: [Modelagem de dados, .NET, SQL Server]
+    - id: ai-software
+      summary: >-
+        Agentes de código configurados com o contexto do projeto: arquitetura,
+        convenções e testes.
+      featured:
+        - id: context-engineering
+          title: Engenharia de contexto para agentes de código
+          context: Credimil
+          summary: >-
+            Configurei o Claude Code para o sistema da empresa, com plugins e
+            skills que levam ao agente a arquitetura, as convenções e os
+            padrões de teste do projeto.
+          points:
+            - >-
+              O ambiente permitiu que pessoas sem experiência na stack
+              contribuíssem com o sistema.
+            - Todas as entregas passam por revisão de código antes de produção.
+          tags: [Claude Code, Plugins, Skills, Revisão de código]
+      items:
+        - id: this-site
+          title: marisesan.com
+          context: Projeto pessoal, 2026
+          summary: >-
+            Site e portfólio construídos com Claude Code a partir de specs,
+            hooks e CI. A IA escreve a maior parte do código; decisões, revisão
+            e verificação são minhas. Contraste de cores e ausência de
+            JavaScript são checados no build.
+          tags: [Claude Code, Astro, TypeScript, GitHub Actions]
+          link:
+            label: Código do site
+            href: https://github.com/marise-san/marisesan.com
+    - id: ai-products
+      summary: >-
+        Sistemas multiagentes, LLMs e machine learning aplicados a dados de
+        negócio.
+      featured:
+        - id: query-agent
+          title: Agente de consulta a dados em linguagem natural
+          context: Sete Tecnologia
+          summary: >-
+            Sistema multiagente que responde perguntas sobre os dados de um
+            sistema: identifica as tabelas relevantes, gera e executa a
+            consulta T-SQL e analisa o resultado no contexto da pergunta.
+          points:
+            - >-
+              Criei o catálogo de metadados (descrições de tabelas e colunas)
+              indexado com Semantic Kernel Memory para a busca semântica.
+            - >-
+              Cada etapa tem um agente com papel e modelo próprios. A geração
+              de SQL usa um modelo menor, especializado em código.
+            - >-
+              Execução isolada: usuário dedicado, somente leitura, e políticas
+              no banco que bloqueiam comandos de escrita. Só o resultado da
+              consulta volta para os agentes.
+            - Memória das últimas cinco interações para manter o contexto da conversa.
+          tags: [Semantic Kernel, DeepSeek Coder, MCP, T-SQL, Multiagentes]
+          diagrams:
+            - kind: flow
+              title: Arquitetura
+              steps:
+                - name: Pergunta
+                  detail: Linguagem natural
+                - name: Orquestrador
+                  detail: Busca semântica no catálogo de tabelas
+                - name: Geração de SQL
+                  detail: DeepSeek Coder, T-SQL
+                - name: Execução
+                  detail: Servidor MCP, somente leitura
+                - name: Análise
+                  detail: Agente com contexto do negócio
+        - id: argus
+          title: Argus
+          context: Projeto do MBA em IA Generativa
+          summary: >-
+            Ferramenta de apoio à auditoria forense que identifica e explica
+            possíveis fraudes em transações financeiras, mesmo com dados
+            incompletos.
+          principle:
+            label: Princípio do projeto
+            text: A IA explica, não decide. A decisão final é do auditor.
+          points:
+            - >-
+              O modelo de linguagem só é chamado quando o auditor abre um
+              alerta, o que limita o custo.
+            - >-
+              Transações individuais não são enviadas à API do modelo, só
+              resultados agregados.
+            - Funciona sem acesso à API, com respostas por template.
+            - 20 testes automatizados e arquitetura documentada no padrão arc42.
+          tags: [Python, OpenAI, scikit-learn, Streamlit, pytest]
+          link:
+            label: Código do Argus
+            href: https://github.com/marise-san/argus
+          diagrams:
+            - kind: flow
+              title: Pipeline
+              steps:
+                - name: Transações
+                  detail: 100% da base
+                - name: Estatística
+                  detail: Benford e Isolation Forest
+                - name: Alertas
+                  detail: Priorizados, com evidência
+                - name: LLM
+                  detail: Explica o alerta aberto
+                - name: Auditor
+                  detail: Decide
+      items:
+        - id: sentiment-analysis
+          title: Análise de sentimentos com PySpark
+          context: Projeto do MBA em IA Generativa
+          summary: >-
+            Pipeline de NLP distribuído que classifica avaliações de produtos,
+            servido por uma API REST em contêiner.
+          tags: [PySpark, FastAPI, Docker]
+          link:
+            label: Código
+            href: https://github.com/marise-san/amazon_reviews_analysis
+        - id: classification-api
+          title: API para modelo de classificação
+          context: Projeto do MBA em IA Generativa
+          summary: >-
+            Modelo de machine learning exposto por API, com validação estrita
+            de entrada, testes automatizados e imagem Docker.
+          tags: [scikit-learn, FastAPI, Pydantic, pytest]
+          link:
+            label: Código
+            href: https://github.com/marise-san/mlops_final
 
 timeline:
   title: Trajetória
