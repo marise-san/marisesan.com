@@ -17,6 +17,18 @@ Uma seção por erro, da mais recente para a mais antiga:
 
 ## Registros
 
+### 2026-12-08: anel de foco cortado pelo canto chanfrado
+
+- **Erro:** na página do design system (spec 0012), a IA colocou um bloco
+  de código focável dentro do componente `Chamfer`. O `clip-path` que faz o
+  canto chanfrado também cortava o anel de foco, desenhado 2 px para fora do
+  bloco. O PR foi aprovado e entrou na `main` com o defeito.
+- **Como foi pego:** pela própria IA, na spec 0014, ao desenhar um link com
+  canto chanfrado e perceber que o anel ficaria cortado; informado a Marise.
+- **Prevenção:** regra no [`CLAUDE.md`](../CLAUDE.md): `clip-path` não vai em
+  elemento focável nem em volta dele sem desenhar o anel por dentro. O bloco
+  de código passou a desenhar o anel por dentro.
+
 ### 2026-12-07: campo do ruleset trocado sem pedido
 
 - **Erro:** ao incluir o check `ci` no ruleset da `main` (spec 0009), a IA
