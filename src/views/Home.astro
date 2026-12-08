@@ -3,9 +3,12 @@ import Contact from "../components/Contact.astro";
 import Hero from "../components/Hero.astro";
 import Stack from "../components/Stack.astro";
 import Timeline from "../components/Timeline.astro";
+import AreaIndex from "../components/work/AreaIndex.astro";
+import AreaSection from "../components/work/AreaSection.astro";
 import { getHome } from "../content/home.ts";
 import Base from "../layouts/Base.astro";
 import type { Locale } from "../i18n/locales.ts";
+import { ui } from "../i18n/ui.ts";
 
 interface Props {
   locale: Locale;
@@ -13,10 +16,19 @@ interface Props {
 
 const { locale } = Astro.props;
 const content = await getHome(locale);
+const areaNames = ui[locale].areas;
 ---
 
 <Base title={content.hero.name} locale={locale} path="/">
   <Hero hero={content.hero} />
+  <AreaIndex
+    title={content.areas.title}
+    list={content.areas.list}
+    names={areaNames}
+  />
+  {content.areas.list.map((area) => (
+    <AreaSection area={area} name={areaNames[area.id]} />
+  ))}
   <Timeline timeline={content.timeline} />
   <Stack stack={content.stack} />
   <Contact contact={content.contact} />

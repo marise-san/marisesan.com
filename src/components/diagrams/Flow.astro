@@ -1,0 +1,111 @@
+---
+// Steps in sequence. An ordered list, so screen readers read them in order;
+// horizontal on wide screens, vertical on narrow ones.
+import type { FlowDiagram } from "../../content/home.ts";
+
+interface Props {
+  diagram: FlowDiagram;
+}
+
+const { diagram } = Astro.props;
+---
+
+<figure class="diagram">
+  <figcaption>{diagram.title}</figcaption>
+  <ol class="flow">
+    {diagram.steps.map((step) => (
+      <li>
+        <strong>{step.name}</strong>
+        <span>{step.detail}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-small-size);
+  }
+
+  .flow {
+    --gap: var(--space-5);
+    --arrow: var(--space-2);
+    display: grid;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-divider);
+    border-top: var(--neon-line-width) solid var(--area-neon);
+    background: var(--color-bg-surface);
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+  }
+
+  span {
+    color: var(--color-text-muted);
+  }
+
+  /* Connector: a line from the previous step and an arrowhead. */
+  li + li::before,
+  li + li::after {
+    content: "";
+    position: absolute;
+  }
+
+  li + li::before {
+    top: calc(-1 * var(--gap));
+    left: 50%;
+    width: 2px;
+    height: calc(var(--gap) - var(--arrow));
+    background: var(--color-text-muted);
+    transform: translateX(-50%);
+  }
+
+  li + li::after {
+    top: calc(-1 * var(--arrow) - var(--neon-line-width));
+    left: 50%;
+    border: var(--arrow) solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--color-text-muted);
+    transform: translateX(-50%);
+  }
+
+  @media (min-width: 56rem) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+
+    li + li::before {
+      top: 50%;
+      left: calc(-1 * var(--gap) - var(--border-width));
+      width: calc(var(--gap) - var(--arrow));
+      height: 2px;
+      transform: translateY(-50%);
+    }
+
+    li + li::after {
+      top: 50%;
+      left: calc(-1 * var(--arrow) - var(--border-width));
+      border: var(--arrow) solid transparent;
+      border-right: 0;
+      border-left-color: var(--color-text-muted);
+      transform: translateY(-50%);
+    }
+  }
+</style>

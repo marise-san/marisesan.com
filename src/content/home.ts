@@ -4,6 +4,12 @@ import { getEntry, type CollectionEntry } from "astro:content";
 import { locales, type Locale } from "../i18n/locales.ts";
 
 export type HomeContent = CollectionEntry<"home">["data"];
+export type Area = HomeContent["areas"]["list"][number];
+export type FeaturedWork = Area["featured"][number];
+export type Work = Area["items"][number];
+export type Diagram = NonNullable<FeaturedWork["diagrams"]>[number];
+export type FlowDiagram = Extract<Diagram, { kind: "flow" }>;
+export type PyramidDiagram = Extract<Diagram, { kind: "pyramid" }>;
 
 /** Profile links, the same in every language. */
 export const profileLinks = {
@@ -13,6 +19,15 @@ export const profileLinks = {
 
 /** Lists whose items must exist in every language, matched by id. */
 const pairedLists: Record<string, (content: HomeContent) => string[]> = {
+  "areas.list": (content) => content.areas.list.map((area) => area.id),
+  "areas.featured": (content) =>
+    content.areas.list.flatMap((area) =>
+      area.featured.map((work) => `${area.id}/${work.id}`),
+    ),
+  "areas.items": (content) =>
+    content.areas.list.flatMap((area) =>
+      area.items.map((work) => `${area.id}/${work.id}`),
+    ),
   "timeline.items": (content) => content.timeline.items.map((item) => item.id),
   "stack.groups": (content) => content.stack.groups.map((group) => group.id),
 };

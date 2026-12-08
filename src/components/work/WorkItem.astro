@@ -1,0 +1,59 @@
+---
+// Smaller work: title, context, summary, tags and an optional link.
+import type { Work } from "../../content/home.ts";
+import Tags from "../Tags.astro";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+---
+
+<article class="work" aria-labelledby={`work-${work.id}`}>
+  <h3 id={`work-${work.id}`}>{work.title}</h3>
+  <p class="context">{work.context}</p>
+  <p>{work.summary}</p>
+  {work.points && (
+    <ul class="points">
+      {work.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  )}
+  <Tags items={work.tags} />
+  {work.link && (
+    <p class="link">
+      <a href={work.link.href}>{work.link.label}</a>
+    </p>
+  )}
+</article>
+
+<style>
+  .work {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-divider);
+  }
+
+  .work > * {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+  }
+
+  .context {
+    margin-top: calc(-1 * var(--space-2));
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+  }
+
+  .points {
+    padding-left: var(--space-5);
+  }
+</style>
