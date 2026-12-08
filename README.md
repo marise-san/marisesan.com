@@ -45,7 +45,7 @@ Arquivos que orientam o trabalho:
 | Caminho | Conteúdo |
 |---|---|
 | [`src/pages/`](src/pages/) | páginas do site |
-| [`src/design/`](src/design/) | tokens de design e cálculo de contraste |
+| [`src/design/`](src/design/) | tokens de cor e fonte, cálculo de contraste e configuração de fontes |
 | [`scripts/`](scripts/) | checagens do build |
 | [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
 | [`docs/adr/`](docs/adr/) | registros de decisão |
@@ -117,7 +117,9 @@ build, which fails if a color pair is below the WCAG contrast minimum or if
 any JavaScript reaches the output.
 
 Current milestone: v0.2 (Technical base and design system). The site is a
-static Astro build with strict TypeScript and no client-side JavaScript; run
+static Astro build with strict TypeScript and no client-side JavaScript; fonts
+are self-hosted from Fontsource packages (Latin subset, preloaded, with
+metric-adjusted fallbacks). Run
 it with `npm ci` and `npm run dev` (Node 26).
 
 License: code, configuration and process documentation under the

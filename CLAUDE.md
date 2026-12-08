@@ -15,8 +15,9 @@ código; Markdown não é formatado.
 
 ## Pastas
 - `src/pages/`: páginas do site; `tokens.css.ts` gera as variáveis CSS.
-- `src/design/`: tokens (`tokens.ts`) e cálculo de contraste. A paleta muda
-  só em `tokens.ts`; componentes usam só as variáveis dos semânticos.
+- `src/design/`: tokens de cor e fonte (`tokens.ts`), cálculo de contraste e
+  configuração de fontes do Astro (`fonts.ts`). Paleta e fontes mudam só em
+  `tokens.ts`; componentes usam só as variáveis dos semânticos.
 - `scripts/`: checagens do build (`check-contrast.ts`, `check-no-js.mjs`).
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
