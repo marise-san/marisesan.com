@@ -1,0 +1,32 @@
+---
+// Prominent link for the main action of a section. No clip-path here: it
+// would also clip the focus ring.
+interface Props {
+  href: string;
+  /** Marks a link to one of Marise's own profiles (rel="me"). */
+  me?: boolean;
+}
+
+const { href, me = false } = Astro.props;
+---
+
+<a class="cta" href={href} rel={me ? "me" : undefined}>
+  <slot />
+</a>
+
+<style>
+  .cta {
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    border: var(--border-width) solid var(--color-border-control);
+    background: var(--color-bg-surface);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    text-decoration-line: none;
+    transition: border-color var(--duration-transition);
+  }
+
+  .cta:hover {
+    border-color: var(--color-text);
+  }
+</style>

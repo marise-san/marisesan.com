@@ -211,7 +211,7 @@ export const ui: Record<Locale, UiStrings> = {
     },
     areas: {
       software: "Software",
-      "ai-software": "AI-assisted software",
+      "ai-software": "Software with AI",
       "ai-products": "AI products",
     },
     designSystem: {
@@ -250,15 +250,13 @@ export const ui: Record<Locale, UiStrings> = {
         text: "Main text.",
         "text-muted": "Secondary text and captions.",
         "text-software": "Highlighted text in the software area.",
-        "text-ai-software":
-          "Highlighted text in the AI-assisted software area.",
+        "text-ai-software": "Highlighted text in the software with AI area.",
         "text-ai-products": "Highlighted text in the AI products area.",
         "border-control": "Border of interface elements.",
         focus: "Keyboard focus indicator.",
         divider: "Dividers and decorative borders.",
         "neon-software": "Decorative detail of the software area.",
-        "neon-ai-software":
-          "Decorative detail of the AI-assisted software area.",
+        "neon-ai-software": "Decorative detail of the software with AI area.",
         "neon-ai-products": "Decorative detail of the AI products area.",
       },
       contrastNote:

@@ -463,4 +463,9 @@ npm run build</code></pre>
     padding: var(--space-4) var(--space-5);
     overflow-x: auto;
   }
+
+  /* The chamfer's clip-path would cut an outer ring; draw it inside. */
+  pre:focus-visible {
+    outline-offset: calc(-1 * var(--focus-width));
+  }
 </style>

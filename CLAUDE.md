@@ -16,12 +16,17 @@ código; Markdown não é formatado.
 ## Pastas
 - `src/pages/`: rotas, uma por idioma (`/` e `/en/`), com poucas linhas cada;
   `tokens.css.ts` gera as variáveis CSS.
-- `src/views/`: o conteúdo de cada página, compartilhado pelos dois idiomas.
+- `src/views/`: a montagem de cada página, compartilhada pelos dois idiomas.
+- `src/content/`: textos do site, um YAML por idioma (`home/pt-br.yaml` e
+  `home/en.yaml`); o esquema está em `src/content.config.ts`. Campo ausente
+  ou item sem par no outro idioma quebra o build. Textos vêm de Marise ou
+  são revisados por ela.
 - `src/i18n/`: idiomas, rota equivalente no outro idioma e rótulos da
   interface (`ui.ts`), com um tipo único: rótulo faltando quebra o `check`.
 - `src/layouts/`: `Base.astro`, com fontes, variáveis, estilos base,
   cabeçalho com troca de idioma e rodapé.
-- `src/components/`: componentes (`Chamfer`, `AreaCard`).
+- `src/components/`: componentes. `clip-path` corta o anel de foco: não usar
+  em elemento focável nem em volta dele sem desenhar o anel por dentro.
 - `src/design/`: tokens (`tokens.ts`: cor, fonte, escala tipográfica,
   espaçamento, forma e efeitos), cálculo de contraste e configuração de
   fontes do Astro (`fonts.ts`). O visual muda só em `tokens.ts`; fora de

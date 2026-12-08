@@ -1,0 +1,68 @@
+---
+import type { HomeContent } from "../content/home.ts";
+
+interface Props {
+  timeline: HomeContent["timeline"];
+}
+
+const { timeline } = Astro.props;
+---
+
+<section id="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">{timeline.title}</h2>
+  <ol class="timeline">
+    {timeline.items.map((item) => (
+      <li>
+        <p class="period">{item.period}</p>
+        <h3>{item.title}</h3>
+        <p class="place">{item.place}</p>
+        {item.text && <p class="text">{item.text}</p>}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: var(--border-width) solid var(--color-divider);
+  }
+
+  li {
+    position: relative;
+    padding: 0 0 var(--space-6) var(--space-5);
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    top: var(--space-2);
+    left: calc(-1 * var(--space-1) - var(--border-width) / 2);
+    width: var(--space-2);
+    height: var(--space-2);
+    background: var(--color-neon-software);
+  }
+
+  .period {
+    margin-bottom: var(--space-1);
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-small-size);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+
+  .place {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .text {
+    max-width: 42rem;
+    margin-bottom: 0;
+  }
+</style>
