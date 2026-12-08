@@ -1,23 +1,5 @@
 ---
-import Base from "../layouts/Base.astro";
-
-const title = "Marise Santana";
+import Home from "../views/Home.astro";
 ---
 
-<Base title={title}>
-  <main>
-    <h1>{title}</h1>
-    <p>Site em construção.</p>
-    <p>
-      <a href="/design-system/">Design system</a>
-    </p>
-  </main>
-</Base>
-
-<style>
-  main {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: var(--space-7) var(--space-4);
-  }
-</style>
+<Home locale="pt-br" />

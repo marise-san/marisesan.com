@@ -45,7 +45,9 @@ Arquivos que orientam o trabalho:
 ## Estrutura
 | Caminho | Conteúdo |
 |---|---|
-| [`src/pages/`](src/pages/) | páginas do site, incluindo o design system |
+| [`src/pages/`](src/pages/) | rotas em português (raiz) e inglês (`/en/`) |
+| [`src/views/`](src/views/) | conteúdo das páginas, compartilhado pelos dois idiomas |
+| [`src/i18n/`](src/i18n/) | idiomas e rótulos da interface |
 | [`src/layouts/`](src/layouts/) e [`src/components/`](src/components/) | layout base e componentes |
 | [`src/design/`](src/design/) | tokens de design, cálculo de contraste e configuração de fontes |
 | [`scripts/`](scripts/) | checagens do build |

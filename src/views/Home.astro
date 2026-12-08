@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Locale } from "../i18n/locales.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].home;
+const title = "Marise Santana";
+---
+
+<Base title={title} locale={locale} path="/">
+  <h1>{title}</h1>
+  <p>{t.underConstruction}</p>
+</Base>
