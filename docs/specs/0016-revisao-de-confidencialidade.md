@@ -55,6 +55,8 @@ decidido por Marise.
 6. Nomes das empresas: Credimil e Sete Tecnologia no resumo, na
    trajetória e nos trabalhos.
 
+Resultado: Marise liberou os seis itens sem ajuste.
+
 ## Critérios de aceite
 1. `npm run build` falha com cada padrão (IPv4, IPv6, e-mail, host com
    porta, domínio interno, caminho Unix, Windows e de rede) inserido de
