@@ -1,18 +1,29 @@
 ---
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import Stack from "../components/Stack.astro";
+import Timeline from "../components/Timeline.astro";
+import { getHome } from "../content/home.ts";
 import Base from "../layouts/Base.astro";
 import type { Locale } from "../i18n/locales.ts";
-import { ui } from "../i18n/ui.ts";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const t = ui[locale].home;
-const title = "Marise Santana";
+const content = await getHome(locale);
 ---
 
-<Base title={title} locale={locale} path="/">
-  <h1>{title}</h1>
-  <p>{t.underConstruction}</p>
+<Base title={content.hero.name} locale={locale} path="/">
+  <Hero hero={content.hero} />
+  <Timeline timeline={content.timeline} />
+  <Stack stack={content.stack} />
+  <Contact contact={content.contact} />
 </Base>
+
+<style>
+  :global(main) > :global(section + section) {
+    margin-top: var(--space-8);
+  }
+</style>

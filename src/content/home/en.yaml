@@ -1,0 +1,88 @@
+hero:
+  name: Marise Santana
+  role: Full-stack software developer
+  location: Fortaleza, Brazil
+  summary: >-
+    I have been building systems in .NET and React since 2022. At Credimil, I
+    am responsible for the architecture, development and infrastructure of the
+    internal operations system. I also work with AI applied to software
+    development and to products.
+  linkedinLabel: LinkedIn
+  profile:
+    file: profile.yml
+    command: cat profile.yml
+    lines:
+      - key: role
+        value: Full-stack developer
+      - key: base
+        value: Fortaleza, BR
+      - key: backend
+        value: [.NET, C#, SQL Server]
+      - key: frontend
+        value: [React, Next.js]
+      - key: infra
+        value: [Azure, IIS, CI/CD]
+      - key: ai
+        value: [Claude Code, Python, LLMs]
+      - key: education
+        value: [Systems Dev., MBA Gen AI]
+
+timeline:
+  title: Experience and education
+  items:
+    - id: credimil
+      period: 2026 to present
+      title: Full-stack developer
+      place: Credimil
+      text: >-
+        Architecture and development of the internal system, infrastructure,
+        integrations and automation.
+    - id: mba
+      period: "2026"
+      title: MBA in Generative AI and Data Science
+      place: Graduate program, completed in September
+    - id: sete
+      period: 2022 to 2026
+      title: Software developer
+      place: Sete Tecnologia
+      text: >-
+        Development of hardware-integrated access control systems, case
+        management for city governments and an internal ERP. Built an AI agent
+        for natural language data queries.
+    - id: ads
+      period: Degree
+      title: Systems Analysis and Development
+      place: Associate degree in technology
+
+stack:
+  title: Technologies
+  groups:
+    - id: backend
+      name: Back end and data
+      items: [.NET, C#, ASP.NET, SQL Server, Python, FastAPI]
+    - id: frontend
+      name: Front end
+      items: [React, Next.js, React Native]
+    - id: ai
+      name: AI and data
+      items:
+        [
+          Semantic Kernel,
+          MCP,
+          Claude Code,
+          OpenAI SDK,
+          llama.cpp,
+          scikit-learn,
+          PySpark,
+        ]
+    - id: infra
+      name: Infrastructure and automation
+      items: [Azure, IIS, CI/CD, Docker, n8n, Airflow]
+
+contact:
+  title: Contact
+  text: >-
+    Available for full-stack and AI roles, with teams anywhere, and for
+    consulting projects.
+  linkedinLabel: Message on LinkedIn
+  githubLabel: GitHub

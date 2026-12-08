@@ -1,0 +1,90 @@
+---
+// Profile summary drawn as a terminal window, with HTML and CSS only.
+import type { HomeContent } from "../content/home.ts";
+import Chamfer from "./Chamfer.astro";
+
+interface Props {
+  profile: HomeContent["hero"]["profile"];
+}
+
+const { profile } = Astro.props;
+// Each line starts with a line break, so the block has no trailing blank line.
+const newline = "\n";
+const format = (value: string | string[]) =>
+  Array.isArray(value) ? `[${value.join(", ")}]` : value;
+---
+
+<Chamfer>
+  <figure class="profile">
+    <div class="title-bar">
+      <span class="dots" aria-hidden="true">
+        <span class="dot software"></span>
+        <span class="dot ai-software"></span>
+        <span class="dot ai-products"></span>
+      </span>
+      <figcaption>{profile.file}</figcaption>
+    </div>
+    <pre><span class="prompt" aria-hidden="true">$ </span>{profile.command}{
+  profile.lines.map(({ key, value }) => (
+    <>{newline}<span class="key">{key}</span>: {format(value)}</>
+  ))
+}</pre>
+  </figure>
+</Chamfer>
+
+<style>
+  .profile {
+    margin: 0;
+  }
+
+  .title-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .dots {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .dot {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+
+  .dot.software {
+    background: var(--color-neon-software);
+  }
+
+  .dot.ai-software {
+    background: var(--color-neon-ai-software);
+  }
+
+  .dot.ai-products {
+    background: var(--color-neon-ai-products);
+  }
+
+  figcaption {
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-small-size);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-4);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    color: var(--color-text-muted);
+  }
+
+  .key {
+    color: var(--color-text-software);
+  }
+</style>

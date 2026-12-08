@@ -48,6 +48,7 @@ Arquivos que orientam o trabalho:
 | [`src/pages/`](src/pages/) | rotas em português (raiz) e inglês (`/en/`) |
 | [`src/views/`](src/views/) | conteúdo das páginas, compartilhado pelos dois idiomas |
 | [`src/i18n/`](src/i18n/) | idiomas e rótulos da interface |
+| [`src/content/`](src/content/) | textos do site, um arquivo por idioma, validados contra um [esquema](src/content.config.ts) |
 | [`src/layouts/`](src/layouts/) e [`src/components/`](src/components/) | layout base e componentes |
 | [`src/design/`](src/design/) | tokens de design, cálculo de contraste e configuração de fontes |
 | [`scripts/`](scripts/) | checagens do build |
@@ -85,6 +86,9 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   2.2 (4,5:1 para texto, 3:1 para texto grande e interface). O
   `npm run build` começa pela [checagem](scripts/check-contrast.ts) e falha
   com o par, o valor e o mínimo.
+- **Conteúdo:** o build falha se um arquivo de texto não seguir o
+  [esquema](src/content.config.ts) ou se um idioma tiver um item sem par no
+  outro.
 - **Só tokens:** a [checagem](scripts/check-tokens.mjs) falha se um `.astro`
   ou `.css` fora de `src/design/` tiver cor literal (hex, `rgb()` ou
   `hsl()`); páginas e componentes usam só as variáveis dos tokens.
@@ -120,7 +124,8 @@ merge commit. Each milestone ends with a tag. Project scope and milestones:
 [`CLAUDE.md`](CLAUDE.md). Stack decision: [`docs/adr/0001-stack.md`](docs/adr/0001-stack.md).
 AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
 gitleaks on pre-commit and in CI; CI also checks formatting, types and the
-build, which fails if a color pair is below the WCAG contrast minimum, if a
+build, which fails if content breaks its schema or a language misses an item,
+if a color pair is below the WCAG contrast minimum, if a
 color is hard-coded outside the design tokens, or if any JavaScript reaches
 the output. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.

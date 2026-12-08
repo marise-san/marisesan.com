@@ -1,0 +1,89 @@
+hero:
+  name: Marise Santana
+  role: Desenvolvedora de software full-stack
+  location: Fortaleza, Brasil
+  summary: >-
+    Desenvolvo sistemas em .NET e React desde 2022. Na Credimil, sou
+    responsável pela arquitetura, pelo desenvolvimento e pela infraestrutura
+    do sistema interno da operação. Trabalho também com IA aplicada ao
+    desenvolvimento de software e a produtos.
+  linkedinLabel: LinkedIn
+  profile:
+    file: perfil.yml
+    command: cat perfil.yml
+    lines:
+      - key: cargo
+        value: Desenvolvedora full-stack
+      - key: base
+        value: Fortaleza, BR
+      - key: backend
+        value: [.NET, C#, SQL Server]
+      - key: frontend
+        value: [React, Next.js]
+      - key: infra
+        value: [Azure, IIS, CI/CD]
+      - key: ia
+        value: [Claude Code, Python, LLMs]
+      - key: formacao
+        value: [ADS, MBA IA Generativa]
+
+timeline:
+  title: Trajetória
+  items:
+    - id: credimil
+      period: 2026 até hoje
+      title: Desenvolvedora full-stack
+      place: Credimil
+      text: >-
+        Arquitetura e desenvolvimento do sistema interno, infraestrutura,
+        integrações e automações.
+    - id: mba
+      period: "2026"
+      title: MBA em Inteligência Artificial Generativa e Ciência de Dados
+      place: Pós-graduação, concluída em setembro
+    - id: sete
+      period: 2022 a 2026
+      title: Desenvolvedora de software
+      place: Sete Tecnologia
+      text: >-
+        Desenvolvimento de sistemas de controle de acesso integrados a
+        hardware, de gestão de processos para prefeituras e de um ERP interno.
+        Construção de um agente de IA para consultas a dados em linguagem
+        natural.
+    - id: ads
+      period: Graduação
+      title: Análise e Desenvolvimento de Sistemas
+      place: Tecnólogo
+
+stack:
+  title: Tecnologias
+  groups:
+    - id: backend
+      name: Back-end e dados
+      items: [.NET, C#, ASP.NET, SQL Server, Python, FastAPI]
+    - id: frontend
+      name: Front-end
+      items: [React, Next.js, React Native]
+    - id: ai
+      name: IA e dados
+      items:
+        [
+          Semantic Kernel,
+          MCP,
+          Claude Code,
+          OpenAI SDK,
+          llama.cpp,
+          scikit-learn,
+          PySpark,
+        ]
+    - id: infra
+      name: Infraestrutura e automação
+      items: [Azure, IIS, CI/CD, Docker, n8n, Airflow]
+
+contact:
+  title: Contato
+  text: >-
+    Disponível para posições full-stack e de IA, em times de qualquer lugar,
+    e para projetos de consultoria.
+  linkedinLabel: Falar pelo LinkedIn
+  githubLabel: GitHub

@@ -1,0 +1,58 @@
+---
+import { profileLinks, type HomeContent } from "../content/home.ts";
+import CtaLink from "./CtaLink.astro";
+import ProfileCard from "./ProfileCard.astro";
+
+interface Props {
+  hero: HomeContent["hero"];
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title">{hero.name}</h1>
+    <p class="role">{hero.role}</p>
+    <p class="location">{hero.location}</p>
+    <p class="summary">{hero.summary}</p>
+    <CtaLink href={profileLinks.linkedin} me>
+      {hero.linkedinLabel}
+    </CtaLink>
+  </div>
+  <div class="profile">
+    <ProfileCard profile={hero.profile} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    padding-top: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+
+  .role {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    font-size: var(--text-heading-3-size);
+    line-height: var(--text-heading-3-line-height);
+  }
+
+  .location {
+    color: var(--color-text-muted);
+  }
+
+  .summary {
+    max-width: 38rem;
+    margin-bottom: var(--space-5);
+  }
+</style>
