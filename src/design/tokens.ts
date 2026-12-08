@@ -105,3 +105,54 @@ export function semanticColors(): Array<{ name: string; value: string }> {
     })),
   ];
 }
+
+export type FontStyle = "normal" | "italic";
+
+export interface FontFile {
+  readonly weight: number;
+  readonly style: FontStyle;
+}
+
+export interface FontRole {
+  /** Family name, as published by Fontsource. */
+  readonly family: string;
+  /** Default weight; becomes `--font-weight-<role>`. Must be one of the files. */
+  readonly weight: number;
+  /** Font files to ship; each one is a separate WOFF2 download. */
+  readonly files: readonly FontFile[];
+  /** Files needed on first paint; they are preloaded. */
+  readonly preload: readonly FontFile[];
+  /** Fallback stack; the last item must be a generic family. */
+  readonly fallbacks: readonly string[];
+}
+
+/** Font roles; each becomes the CSS variables `--font-<role>` and `--font-weight-<role>`. */
+export const fonts = {
+  heading: {
+    family: "Chakra Petch",
+    weight: 600,
+    files: [{ weight: 600, style: "normal" }],
+    preload: [{ weight: 600, style: "normal" }],
+    fallbacks: ["sans-serif"],
+  },
+  body: {
+    family: "IBM Plex Sans",
+    weight: 400,
+    files: [
+      { weight: 400, style: "normal" },
+      { weight: 400, style: "italic" },
+      { weight: 600, style: "normal" },
+    ],
+    preload: [{ weight: 400, style: "normal" }],
+    fallbacks: ["sans-serif"],
+  },
+  code: {
+    family: "IBM Plex Mono",
+    weight: 400,
+    files: [{ weight: 400, style: "normal" }],
+    preload: [],
+    fallbacks: ["monospace"],
+  },
+} as const satisfies Record<string, FontRole>;
+
+export type FontRoleName = keyof typeof fonts;

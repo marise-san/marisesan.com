@@ -1,5 +1,17 @@
 ---
+import { Font } from "astro:assets";
+import type { CssVariable } from "astro:assets";
+import { fontVariable } from "../design/fonts.ts";
+import { fonts, type FontRoleName } from "../design/tokens.ts";
+
 const title = "Marise Santana";
+const fontRoles = Object.entries(fonts).map(([role, token]) => ({
+  cssVariable: fontVariable(role as FontRoleName) as CssVariable,
+  preload: token.preload.map(({ weight, style }) => ({
+    weight: String(weight),
+    style,
+  })),
+}));
 ---
 
 <!doctype html>
@@ -8,11 +20,27 @@ const title = "Marise Santana";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {fontRoles.map(({ cssVariable, preload }) => (
+      <Font
+        cssVariable={cssVariable}
+        preload={preload.length > 0 ? preload : false}
+      />
+    ))}
     <link rel="stylesheet" href="/tokens.css" />
     <style is:global>
       body {
         background: var(--color-bg-page);
         color: var(--color-text);
+        font-family: var(--font-body);
+        font-weight: var(--font-weight-body);
+      }
+      h1 {
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-heading);
+      }
+      code {
+        font-family: var(--font-code);
+        font-weight: var(--font-weight-code);
       }
     </style>
   </head>

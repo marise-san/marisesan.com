@@ -15,6 +15,9 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
     "astro": "7.4.14"
   },
   "devDependencies": {
