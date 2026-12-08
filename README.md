@@ -66,7 +66,7 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 |---|---|
 | `npm ci` | instala as dependências do lockfile |
 | `npm run dev` | servidor local de desenvolvimento |
-| `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript |
+| `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript nem dados de infraestrutura |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
 | `npm run format` | formata o código com o Prettier |
@@ -95,6 +95,9 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 - **Zero JavaScript:** o `npm run build` termina com uma
   [checagem](scripts/check-no-js.mjs) que falha se o `dist/` tiver arquivo
   `.js`, `<script>` (exceto JSON-LD), atributo `on*` ou URL `javascript:`.
+- **Confidencialidade:** outra [checagem](scripts/check-confidential.mjs)
+  falha se o texto do `dist/` tiver IP, e-mail, host com porta, domínio
+  interno ou caminho de servidor.
 - **CI:** em cada PR e em cada push na `main`, dois workflows rodam. O
   [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
   a formatação, os tipos e o build. O [`secrets`](.github/workflows/secrets.yml)
@@ -126,8 +129,9 @@ AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
 gitleaks on pre-commit and in CI; CI also checks formatting, types and the
 build, which fails if content breaks its schema or a language misses an item,
 if a color pair is below the WCAG contrast minimum, if a
-color is hard-coded outside the design tokens, or if any JavaScript reaches
-the output. The `/design-system/` page is generated from the tokens and shows
+color is hard-coded outside the design tokens, if any JavaScript reaches
+the output, or if the output shows an IP, e-mail, port, internal domain or
+server path. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 
 Current milestone: v0.2 (Technical base and design system). The site is a

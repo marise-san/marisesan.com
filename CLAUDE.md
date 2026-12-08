@@ -32,7 +32,7 @@ código; Markdown não é formatado.
   fontes do Astro (`fonts.ts`). O visual muda só em `tokens.ts`; fora de
   `src/design/`, nada de cor literal, só as variáveis dos semânticos.
 - `scripts/`: checagens do build (`check-contrast.ts`, `check-tokens.mjs`,
-  `check-no-js.mjs`).
+  `check-no-js.mjs`, `check-confidential.mjs`).
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
 - `docs/adr/`: decisões questionáveis.
@@ -46,7 +46,8 @@ código; Markdown não é formatado.
 ## Comandos
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`
   (falha com par de cores abaixo do contraste mínimo, cor literal fora de
-  `src/design/` ou JavaScript no `dist/`).
+  `src/design/`, JavaScript no `dist/` ou IP, e-mail, porta, domínio
+  interno ou caminho de servidor no `dist/`).
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`

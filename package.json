@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-contrast.ts && node scripts/check-tokens.mjs && astro build && node scripts/check-no-js.mjs",
+    "build": "node scripts/check-contrast.ts && node scripts/check-tokens.mjs && astro build && node scripts/check-no-js.mjs && node scripts/check-confidential.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
