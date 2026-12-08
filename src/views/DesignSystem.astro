@@ -1,0 +1,466 @@
+---
+import AreaCard from "../components/AreaCard.astro";
+import Chamfer from "../components/Chamfer.astro";
+import Base from "../layouts/Base.astro";
+import { contrastPairs, formatRatio } from "../design/contrast.ts";
+import { fontVariable } from "../design/fonts.ts";
+import {
+  areas,
+  backgrounds,
+  decoratives,
+  effects,
+  fonts,
+  foregrounds,
+  resolve,
+  shape,
+  spacing,
+  typeScale,
+  type AreaName,
+  type FontRoleName,
+} from "../design/tokens.ts";
+import type { Locale } from "../i18n/locales.ts";
+import {
+  ui,
+  type DesignSystemSection,
+  type SemanticColor,
+} from "../i18n/ui.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const strings = ui[locale];
+const t = strings.designSystem;
+
+const decimal = (value: number | string) =>
+  String(value).replace(".", strings.decimal);
+
+const toTokens = (entries: Array<[string, string]>) =>
+  entries.map(([name, value]) => ({ name: name as SemanticColor, value }));
+
+const colorGroups = [
+  {
+    ...t.colorGroups.backgrounds,
+    tokens: toTokens(
+      Object.entries(backgrounds).map(([name, primitive]) => [
+        name,
+        resolve(primitive),
+      ]),
+    ),
+  },
+  {
+    ...t.colorGroups.foregrounds,
+    tokens: toTokens(
+      Object.entries(foregrounds).map(([name, token]) => [
+        name,
+        resolve(token.value),
+      ]),
+    ),
+  },
+  {
+    ...t.colorGroups.decoratives,
+    tokens: toTokens(
+      Object.entries(decoratives).map(([name, primitive]) => [
+        name,
+        resolve(primitive),
+      ]),
+    ),
+  },
+];
+
+const pairs = contrastPairs();
+const sectionIds = Object.keys(t.sections) as DesignSystemSection[];
+---
+
+<Base
+  title={`${t.title} · Marise Santana`}
+  locale={locale}
+  path="/design-system/"
+>
+  <h1>{t.title}</h1>
+  <p class="lead">
+    {t.lead[0]} <code>src/design/tokens.ts</code>. {t.lead[1]}
+  </p>
+  <nav aria-label={t.sectionsLabel}>
+    <ul class="toc">
+      {sectionIds.map((id) => (
+        <li>
+          <a href={`#${id}`}>{t.sections[id]}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section id="palette" aria-labelledby="palette-title">
+    <h2 id="palette-title">{t.sections.palette}</h2>
+    {colorGroups.map((group) => (
+      <>
+        <h3>{group.title}</h3>
+        <p class="muted">{group.note}</p>
+        <ul class="swatches">
+          {group.tokens.map(({ name, value }) => (
+            <li>
+              <Chamfer size="sm">
+                <div
+                  class="swatch"
+                  style={`background: var(--color-${name})`}
+                />
+                <div class="swatch-info">
+                  <code>--color-{name}</code>
+                  <span class="hex">{value}</span>
+                  <span class="muted">{t.colorUsage[name]}</span>
+                </div>
+              </Chamfer>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+
+  <section id="contrast" aria-labelledby="contrast-title">
+    <h2 id="contrast-title">{t.sections.contrast}</h2>
+    <p class="muted">{t.contrastNote}</p>
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-labelledby="contrast-title"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t.contrastColumns.sample}</th>
+            <th scope="col">{t.contrastColumns.color}</th>
+            <th scope="col">{t.contrastColumns.background}</th>
+            <th scope="col">{t.contrastColumns.ratio}</th>
+            <th scope="col">{t.contrastColumns.minimum}</th>
+            <th scope="col">{t.contrastColumns.level}</th>
+            <th scope="col">{t.contrastColumns.result}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pairs.map((pair) => (
+            <tr>
+              <td>
+                <span
+                  class:list={["sample", { "sample-ui": pair.level === "ui" }]}
+                  style={`color: var(--color-${pair.foreground}); background: var(--color-${pair.background}); border-color: var(--color-${pair.foreground})`}
+                >
+                  Aa
+                </span>
+              </td>
+              <td>
+                <code>{pair.foreground}</code>
+              </td>
+              <td>
+                <code>{pair.background}</code>
+              </td>
+              <td class="number">{decimal(formatRatio(pair.ratio))}:1</td>
+              <td class="number">{decimal(pair.minimum)}:1</td>
+              <td>{t.levels[pair.level]}</td>
+              <td>{pair.passes ? t.passes : t.fails}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="typography" aria-labelledby="typography-title">
+    <h2 id="typography-title">{t.sections.typography}</h2>
+    <h3>{t.families}</h3>
+    <ul class="plain">
+      {Object.entries(fonts).map(([role, token]) => (
+        <li>
+          <strong>{t.roles[role as FontRoleName]}:</strong>
+          <span
+            style={`font-family: var(${fontVariable(role as FontRoleName)})`}
+          >
+            {token.family}
+          </span>
+          <span class="muted">
+            {" "}
+            · {t.files}{" "}
+            {token.files
+              .map(
+                ({ weight, style }) =>
+                  `${weight}${style === "italic" ? ` ${t.italic}` : ""}`,
+              )
+              .join(", ")}
+            · {t.defaultWeight} {token.weight}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <h3>{t.scale}</h3>
+    <ul class="type-scale">
+      {Object.entries(typeScale).map(([step, token]) => (
+        <li>
+          <span
+            class="type-sample"
+            style={`font-family: var(--font-${token.role}); font-weight: var(--font-weight-${token.role}); font-size: var(--text-${step}-size); line-height: var(--text-${step}-line-height)`}
+          >
+            {t.typeSample}
+          </span>
+          <span class="muted">
+            <code>--text-{step}</code> · {token.size} · {t.lineHeight}{" "}
+            {decimal(token.lineHeight)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="spacing" aria-labelledby="spacing-title">
+    <h2 id="spacing-title">{t.sections.spacing}</h2>
+    <p class="muted">{t.spacingNote}</p>
+    <ul class="spacing">
+      {Object.entries(spacing).map(([step, value]) => (
+        <li>
+          <code>--space-{step}</code>
+          <span class="muted">{value}</span>
+          <span class="bar" style={`width: var(--space-${step})`} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="shape" aria-labelledby="shape-title">
+    <h2 id="shape-title">{t.sections.shape}</h2>
+    <ul class="plain">
+      {Object.entries(shape).map(([name, value]) => (
+        <li>
+          <code>--{name}</code> <span class="muted">{value}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="shape-row">
+      <Chamfer size="sm">
+        <p class="shape-demo">{t.chamferSmall}</p>
+      </Chamfer>
+      <Chamfer size="md">
+        <p class="shape-demo">{t.chamferMedium}</p>
+      </Chamfer>
+      <p class="shape-demo focus-demo">{t.focusRing}</p>
+    </div>
+  </section>
+
+  <section id="effects" aria-labelledby="effects-title">
+    <h2 id="effects-title">{t.sections.effects}</h2>
+    <ul class="plain">
+      {Object.entries(effects).map(([name, value]) => (
+        <li>
+          <code>--{name}</code> <span class="muted">{value}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">{t.reducedMotion}</p>
+    <ul class="neon-lines">
+      {Object.entries(areas).map(([area, token]) => (
+        <li>
+          <span
+            class="neon-line"
+            style={`background: var(--color-${token.neon})`}
+          />
+          <span class="muted">{strings.areas[area as AreaName]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="components" aria-labelledby="components-title">
+    <h2 id="components-title">{t.sections.components}</h2>
+    <h3>{t.link}</h3>
+    <p>
+      {t.linkText} <a href="#components">{t.linkExample}</a>.
+    </p>
+    <h3>{t.areaCard}</h3>
+    <div class="cards">
+      {(Object.keys(areas) as AreaName[]).map((area) => (
+        <AreaCard area={area} title={strings.areas[area]}>
+          <p class="muted">{t.areaCardText}</p>
+        </AreaCard>
+      ))}
+    </div>
+    <h3>{t.code}</h3>
+    <p>
+      {t.inlineCode} <code>npm run build</code>.
+    </p>
+    <Chamfer size="sm">
+      <pre tabindex="0" aria-label={t.codeBlockLabel}><code>npm ci
+npm run build</code></pre>
+    </Chamfer>
+  </section>
+</Base>
+
+<style>
+  section {
+    margin-top: var(--space-8);
+  }
+
+  h3 {
+    margin-top: var(--space-6);
+  }
+
+  .lead {
+    max-width: 42rem;
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+  }
+
+  .toc,
+  .plain,
+  .swatches,
+  .type-scale,
+  .spacing,
+  .neon-lines {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .plain li {
+    margin-bottom: var(--space-2);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .swatch {
+    height: var(--space-8);
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .swatch-info {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+  }
+
+  .swatch-info code {
+    font-size: var(--text-small-size);
+    overflow-wrap: anywhere;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-divider);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td code {
+    font-size: var(--text-small-size);
+  }
+
+  .number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sample {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid transparent;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+  }
+
+  .sample.sample-ui {
+    border-width: var(--focus-width);
+  }
+
+  .type-scale li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) 0;
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .type-sample {
+    overflow-wrap: anywhere;
+  }
+
+  .spacing li {
+    display: grid;
+    grid-template-columns: 7rem 4.5rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .bar {
+    display: block;
+    height: var(--space-4);
+    background: var(--color-neon-software);
+  }
+
+  .shape-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
+  .shape-demo {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .focus-demo {
+    background: var(--color-bg-surface);
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .neon-lines li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .neon-line {
+    display: block;
+    height: var(--neon-line-width);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    overflow-x: auto;
+  }
+</style>

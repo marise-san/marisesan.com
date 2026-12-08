@@ -14,9 +14,13 @@ TypeScript 6 (o `@astrojs/check` ainda não aceita o 7). Prettier só no
 código; Markdown não é formatado.
 
 ## Pastas
-- `src/pages/`: páginas do site, incluindo `/design-system/`; `tokens.css.ts`
-  gera as variáveis CSS.
-- `src/layouts/`: `Base.astro`, com fontes, variáveis e estilos base.
+- `src/pages/`: rotas, uma por idioma (`/` e `/en/`), com poucas linhas cada;
+  `tokens.css.ts` gera as variáveis CSS.
+- `src/views/`: o conteúdo de cada página, compartilhado pelos dois idiomas.
+- `src/i18n/`: idiomas, rota equivalente no outro idioma e rótulos da
+  interface (`ui.ts`), com um tipo único: rótulo faltando quebra o `check`.
+- `src/layouts/`: `Base.astro`, com fontes, variáveis, estilos base,
+  cabeçalho com troca de idioma e rodapé.
 - `src/components/`: componentes (`Chamfer`, `AreaCard`).
 - `src/design/`: tokens (`tokens.ts`: cor, fonte, escala tipográfica,
   espaçamento, forma e efeitos), cálculo de contraste e configuração de
