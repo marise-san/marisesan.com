@@ -36,6 +36,12 @@ const { work } = Astro.props;
     gap: var(--space-3);
     padding-top: var(--space-4);
     border-top: var(--border-width) solid var(--color-divider);
+    transition: box-shadow var(--duration-transition);
+  }
+
+  .work:hover,
+  .work:focus-within {
+    box-shadow: inset 0 var(--neon-line-width) 0 var(--area-neon);
   }
 
   .work > * {

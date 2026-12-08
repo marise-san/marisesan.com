@@ -1,5 +1,8 @@
 ---
+// Opening of the home page: large name, area bars, summary, actions and the
+// profile card, over a faint grid that fades out downwards.
 import { profileLinks, type HomeContent } from "../content/home.ts";
+import { areas } from "../design/tokens.ts";
 import CtaLink from "./CtaLink.astro";
 import ProfileCard from "./ProfileCard.astro";
 
@@ -8,36 +11,98 @@ interface Props {
 }
 
 const { hero } = Astro.props;
+const bars = Object.values(areas).map((area) => area.neon);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="intro">
-    <h1 id="hero-title">{hero.name}</h1>
-    <p class="role">{hero.role}</p>
-    <p class="location">{hero.location}</p>
-    <p class="summary">{hero.summary}</p>
-    <p class="actions">
-      <CtaLink href={profileLinks.linkedin} me>
-        {hero.linkedinLabel}
-      </CtaLink>
-      <a href="#areas">{hero.workLabel}</a>
-    </p>
+  <h1 id="hero-title">{hero.name}</h1>
+  <div class="bars" aria-hidden="true">
+    {bars.map((neon, index) => (
+      <span style={`--bar: var(--color-${neon}); --i: ${index}`} />
+    ))}
   </div>
-  <div class="profile">
-    <ProfileCard profile={hero.profile} />
+  <div class="columns">
+    <div class="intro">
+      <p class="role">{hero.role}</p>
+      <p class="location">{hero.location}</p>
+      <p class="summary">{hero.summary}</p>
+      <p class="actions">
+        <CtaLink href={profileLinks.linkedin} me>
+          {hero.linkedinLabel}
+        </CtaLink>
+        <a class="secondary" href="#areas">
+          {hero.workLabel}
+        </a>
+      </p>
+    </div>
+    <div class="profile">
+      <ProfileCard profile={hero.profile} />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    padding-top: var(--space-6);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--color-divider) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-divider) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    mask-image: linear-gradient(to bottom, var(--color-text), transparent 85%);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-display-size);
+    line-height: var(--text-display-line-height);
+    letter-spacing: -0.02em;
+  }
+
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    max-width: 32rem;
+    margin: var(--space-5) 0 var(--space-6);
+  }
+
+  .bars span {
+    height: var(--space-2);
+    background: var(--bar);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bars span {
+      transform: scaleX(0);
+      animation: hero-draw var(--duration-draw) ease-out
+        calc(var(--i) * var(--delay-draw)) forwards;
+    }
+  }
+
+  @keyframes hero-draw {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .columns {
     display: grid;
     gap: var(--space-6);
-    align-items: center;
-    padding-top: var(--space-5);
+    align-items: start;
   }
 
   @media (min-width: 48rem) {
-    .hero {
+    .columns {
       grid-template-columns: 3fr 2fr;
     }
   }
@@ -64,5 +129,19 @@ const { hero } = Astro.props;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4) var(--space-5);
+  }
+
+  .secondary {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    text-decoration-color: var(--color-neon-software);
+    text-decoration-thickness: var(--neon-line-width);
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--duration-transition);
+  }
+
+  .secondary:hover {
+    text-decoration-color: var(--color-neon-ai-software);
+    text-decoration-thickness: var(--neon-line-width);
   }
 </style>

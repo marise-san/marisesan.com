@@ -1,0 +1,30 @@
+---
+// Small chamfered square in the area neon (--area-neon, set by the parent).
+// Decorative only: never focusable and never inside a link.
+interface Props {
+  size?: "sm" | "md";
+}
+
+const { size = "md" } = Astro.props;
+---
+
+<span class:list={["mark", size]} aria-hidden="true"></span>
+
+<style>
+  .mark {
+    display: inline-block;
+    flex: none;
+    background: var(--area-neon);
+    clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
+  }
+
+  .sm {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+
+  .md {
+    width: var(--space-5);
+    height: var(--space-5);
+  }
+</style>

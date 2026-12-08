@@ -35,9 +35,6 @@ export interface UiStrings {
     readonly languageName: string;
     readonly sourceCode: string;
   };
-  readonly home: {
-    readonly underConstruction: string;
-  };
   readonly areas: Record<AreaName, string>;
   readonly designSystem: {
     readonly title: string;
@@ -98,9 +95,6 @@ export const ui: Record<Locale, UiStrings> = {
       languageName: "Português",
       sourceCode: "Código-fonte no GitHub",
     },
-    home: {
-      underConstruction: "Site em construção.",
-    },
     areas: {
       software: "Software",
       "ai-software": "Software com IA",
@@ -139,8 +133,12 @@ export const ui: Record<Locale, UiStrings> = {
       colorUsage: {
         "bg-page": "Fundo da página.",
         "bg-surface": "Fundo de cards e blocos.",
+        "bg-inverse": "Fundo do botão principal.",
+        "bg-inverse-hover": "Fundo do botão principal sob o mouse.",
+        "bg-selection": "Fundo do texto selecionado.",
         text: "Texto principal.",
         "text-muted": "Texto secundário e legendas.",
+        "text-inverse": "Texto sobre os fundos invertidos.",
         "text-software": "Texto em destaque na área de software.",
         "text-ai-software": "Texto em destaque na área de software com IA.",
         "text-ai-products": "Texto em destaque na área de produtos de IA.",
@@ -206,9 +204,6 @@ export const ui: Record<Locale, UiStrings> = {
       languageName: "English",
       sourceCode: "Source code on GitHub",
     },
-    home: {
-      underConstruction: "Site under construction.",
-    },
     areas: {
       software: "Software",
       "ai-software": "Software with AI",
@@ -247,8 +242,12 @@ export const ui: Record<Locale, UiStrings> = {
       colorUsage: {
         "bg-page": "Page background.",
         "bg-surface": "Background of cards and blocks.",
+        "bg-inverse": "Background of the main button.",
+        "bg-inverse-hover": "Background of the main button on hover.",
+        "bg-selection": "Background of selected text.",
         text: "Main text.",
         "text-muted": "Secondary text and captions.",
+        "text-inverse": "Text on the inverse backgrounds.",
         "text-software": "Highlighted text in the software area.",
         "text-ai-software": "Highlighted text in the software with AI area.",
         "text-ai-products": "Highlighted text in the AI products area.",

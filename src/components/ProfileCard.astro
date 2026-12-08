@@ -1,5 +1,7 @@
 ---
 // Profile summary drawn as a terminal window, with HTML and CSS only.
+// With motion allowed, the command is typed and the lines appear one by one;
+// the full text is always in the HTML.
 import type { HomeContent } from "../content/home.ts";
 import Chamfer from "./Chamfer.astro";
 
@@ -24,11 +26,13 @@ const format = (value: string | string[]) =>
       </span>
       <figcaption>{profile.file}</figcaption>
     </div>
-    <pre><span class="prompt" aria-hidden="true">$ </span>{profile.command}{
-  profile.lines.map(({ key, value }) => (
-    <>{newline}<span class="key">{key}</span>: {format(value)}</>
+    <pre><span class="prompt" aria-hidden="true">$ </span><span
+        class="command"
+        style={`--n: ${profile.command.length}`}>{profile.command}</span>{
+  profile.lines.map(({ key, value }, index) => (
+    <span class="line" style={`--i: ${index}`}>{newline}<span class="key">{key}</span>: {format(value)}</span>
   ))
-}</pre>
+}<span class="cursor" aria-hidden="true"></span></pre>
   </figure>
 </Chamfer>
 
@@ -86,5 +90,60 @@ const format = (value: string | string[]) =>
 
   .key {
     color: var(--color-text-software);
+  }
+
+  .command {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 1ch;
+    height: 1.1em;
+    margin-left: 1ch;
+    vertical-align: text-bottom;
+    background: var(--color-neon-software);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .command {
+      width: 0;
+      animation: profile-type var(--duration-typing) steps(var(--n), end) 300ms
+        forwards;
+    }
+
+    .line {
+      opacity: 0;
+      animation: profile-show 1ms
+        calc(
+          300ms + var(--duration-typing) + (var(--i) + 1) * var(--delay-line)
+        )
+        forwards;
+    }
+
+    .cursor {
+      animation: profile-blink 1s steps(1, end) infinite;
+    }
+  }
+
+  @keyframes profile-type {
+    to {
+      width: calc(var(--n) * 1ch);
+    }
+  }
+
+  @keyframes profile-show {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes profile-blink {
+    50% {
+      opacity: 0;
+    }
   }
 </style>

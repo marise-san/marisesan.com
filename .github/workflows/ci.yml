@@ -35,5 +35,5 @@ jobs:
       - name: Types
         run: npm run check
 
-      - name: Build and check for JavaScript
+      - name: Build and run output checks
         run: npm run build

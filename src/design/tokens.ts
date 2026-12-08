@@ -34,6 +34,9 @@ export type ContrastLevel = keyof typeof minimumContrast;
 export const backgrounds = {
   "bg-page": "neutral-50",
   "bg-surface": "white",
+  "bg-inverse": "neutral-950",
+  "bg-inverse-hover": "magenta-800",
+  "bg-selection": "magenta-400",
 } as const satisfies Record<string, PrimitiveColor>;
 
 export type Background = keyof typeof backgrounds;
@@ -46,7 +49,16 @@ export interface Foreground {
 
 /** Colors that carry text or information; each pair is checked in the build. */
 export const foregrounds = {
-  text: { value: "neutral-950", level: "text", on: ["bg-page", "bg-surface"] },
+  text: {
+    value: "neutral-950",
+    level: "text",
+    on: ["bg-page", "bg-surface", "bg-selection"],
+  },
+  "text-inverse": {
+    value: "neutral-50",
+    level: "text",
+    on: ["bg-inverse", "bg-inverse-hover"],
+  },
   "text-muted": {
     value: "neutral-700",
     level: "text",
@@ -171,13 +183,18 @@ export type AreaName = keyof typeof areas;
 
 export interface TypeStep {
   readonly role: FontRoleName;
-  /** Font size, in rem. */
+  /** Font size, in rem; a clamp() between rem values may grow with the screen. */
   readonly size: string;
   readonly lineHeight: number;
 }
 
 /** Type scale; each step becomes `--text-<step>-size` and `-line-height`. */
 export const typeScale = {
+  display: {
+    role: "heading",
+    size: "clamp(2.5rem, 2rem + 6vw, 5rem)",
+    lineHeight: 0.95,
+  },
   "heading-1": { role: "heading", size: "2.5rem", lineHeight: 1.1 },
   "heading-2": { role: "heading", size: "1.75rem", lineHeight: 1.2 },
   "heading-3": { role: "heading", size: "1.25rem", lineHeight: 1.3 },
@@ -202,6 +219,7 @@ export const spacing = {
 export const shape = {
   "chamfer-sm": "8px",
   "chamfer-md": "16px",
+  "chamfer-lg": "24px",
   "border-width": "1px",
   "focus-width": "3px",
   "focus-offset": "2px",
@@ -212,4 +230,13 @@ export const effects = {
   "neon-line-width": "4px",
   /** Set to 0ms when the user prefers reduced motion. */
   "duration-transition": "150ms",
+  /** Profile card: time to type the command, then the delay between lines. */
+  "duration-typing": "900ms",
+  "delay-line": "110ms",
+  /** Area bars under the name. */
+  "duration-draw": "600ms",
+  "delay-draw": "140ms",
+  /** Background grid of the hero. */
+  "grid-size": "32px",
+  "progress-height": "4px",
 } as const satisfies Record<string, string>;
