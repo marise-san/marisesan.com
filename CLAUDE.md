@@ -14,11 +14,16 @@ TypeScript 6 (o `@astrojs/check` ainda não aceita o 7). Prettier só no
 código; Markdown não é formatado.
 
 ## Pastas
-- `src/pages/`: páginas do site; `tokens.css.ts` gera as variáveis CSS.
-- `src/design/`: tokens de cor e fonte (`tokens.ts`), cálculo de contraste e
-  configuração de fontes do Astro (`fonts.ts`). Paleta e fontes mudam só em
-  `tokens.ts`; componentes usam só as variáveis dos semânticos.
-- `scripts/`: checagens do build (`check-contrast.ts`, `check-no-js.mjs`).
+- `src/pages/`: páginas do site, incluindo `/design-system/`; `tokens.css.ts`
+  gera as variáveis CSS.
+- `src/layouts/`: `Base.astro`, com fontes, variáveis e estilos base.
+- `src/components/`: componentes (`Chamfer`, `AreaCard`).
+- `src/design/`: tokens (`tokens.ts`: cor, fonte, escala tipográfica,
+  espaçamento, forma e efeitos), cálculo de contraste e configuração de
+  fontes do Astro (`fonts.ts`). O visual muda só em `tokens.ts`; fora de
+  `src/design/`, nada de cor literal, só as variáveis dos semânticos.
+- `scripts/`: checagens do build (`check-contrast.ts`, `check-tokens.mjs`,
+  `check-no-js.mjs`).
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
 - `docs/adr/`: decisões questionáveis.
@@ -31,8 +36,8 @@ código; Markdown não é formatado.
 
 ## Comandos
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`
-  (falha com par de cores abaixo do contraste mínimo ou JavaScript no
-  `dist/`).
+  (falha com par de cores abaixo do contraste mínimo, cor literal fora de
+  `src/design/` ou JavaScript no `dist/`).
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`

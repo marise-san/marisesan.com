@@ -1,0 +1,108 @@
+---
+import { Font } from "astro:assets";
+import type { CssVariable } from "astro:assets";
+import { fontVariable } from "../design/fonts.ts";
+import { fonts, type FontRoleName } from "../design/tokens.ts";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const fontRoles = Object.entries(fonts).map(([role, token]) => ({
+  cssVariable: fontVariable(role as FontRoleName) as CssVariable,
+  preload: token.preload.map(({ weight, style }) => ({
+    weight: String(weight),
+    style,
+  })),
+}));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {fontRoles.map(({ cssVariable, preload }) => (
+      <Font
+        cssVariable={cssVariable}
+        preload={preload.length > 0 ? preload : false}
+      />
+    ))}
+    <link rel="stylesheet" href="/tokens.css" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg-page);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-body);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+  }
+
+  h1 {
+    font-size: var(--text-heading-1-size);
+    line-height: var(--text-heading-1-line-height);
+  }
+
+  h2 {
+    font-size: var(--text-heading-2-size);
+    line-height: var(--text-heading-2-line-height);
+  }
+
+  h3 {
+    font-size: var(--text-heading-3-size);
+    line-height: var(--text-heading-3-line-height);
+  }
+
+  p {
+    margin: 0 0 var(--space-4);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-code);
+    font-weight: var(--font-weight-code);
+    font-size: var(--text-code-size);
+    line-height: var(--text-code-line-height);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness var(--duration-transition);
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+</style>
