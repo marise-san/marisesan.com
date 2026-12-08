@@ -1,0 +1,44 @@
+---
+import { areas, type AreaName } from "../design/tokens.ts";
+import Chamfer from "./Chamfer.astro";
+
+interface Props {
+  area: AreaName;
+  title: string;
+}
+
+const { area, title } = Astro.props;
+const { text, neon } = areas[area];
+---
+
+<Chamfer>
+  <article
+    class="area-card"
+    style={`--area-text: var(--color-${text}); --area-neon: var(--color-${neon})`}
+  >
+    <div class="neon-line"></div>
+    <div class="body">
+      <h3>{title}</h3>
+      <slot />
+    </div>
+  </article>
+</Chamfer>
+
+<style>
+  .neon-line {
+    height: var(--neon-line-width);
+    background: var(--area-neon);
+  }
+
+  .body {
+    padding: var(--space-5);
+  }
+
+  h3 {
+    color: var(--area-text);
+  }
+
+  .body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

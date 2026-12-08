@@ -156,3 +156,60 @@ export const fonts = {
 } as const satisfies Record<string, FontRole>;
 
 export type FontRoleName = keyof typeof fonts;
+
+/** Work areas: each pairs a text color with its decorative neon. */
+export const areas = {
+  software: { text: "text-software", neon: "neon-software" },
+  "ai-software": { text: "text-ai-software", neon: "neon-ai-software" },
+  "ai-products": { text: "text-ai-products", neon: "neon-ai-products" },
+} as const satisfies Record<
+  string,
+  { text: keyof typeof foregrounds; neon: keyof typeof decoratives }
+>;
+
+export type AreaName = keyof typeof areas;
+
+export interface TypeStep {
+  readonly role: FontRoleName;
+  /** Font size, in rem. */
+  readonly size: string;
+  readonly lineHeight: number;
+}
+
+/** Type scale; each step becomes `--text-<step>-size` and `-line-height`. */
+export const typeScale = {
+  "heading-1": { role: "heading", size: "2.5rem", lineHeight: 1.1 },
+  "heading-2": { role: "heading", size: "1.75rem", lineHeight: 1.2 },
+  "heading-3": { role: "heading", size: "1.25rem", lineHeight: 1.3 },
+  body: { role: "body", size: "1rem", lineHeight: 1.6 },
+  small: { role: "body", size: "0.875rem", lineHeight: 1.5 },
+  code: { role: "code", size: "0.9375rem", lineHeight: 1.5 },
+} as const satisfies Record<string, TypeStep>;
+
+/** Spacing scale on a 4 px grid; each step becomes `--space-<step>`. */
+export const spacing = {
+  "1": "0.25rem",
+  "2": "0.5rem",
+  "3": "0.75rem",
+  "4": "1rem",
+  "5": "1.5rem",
+  "6": "2rem",
+  "7": "3rem",
+  "8": "4rem",
+} as const satisfies Record<string, string>;
+
+/** Shape; each entry becomes `--<name>`. */
+export const shape = {
+  "chamfer-sm": "8px",
+  "chamfer-md": "16px",
+  "border-width": "1px",
+  "focus-width": "3px",
+  "focus-offset": "2px",
+} as const satisfies Record<string, string>;
+
+/** Effects; each entry becomes `--<name>`. */
+export const effects = {
+  "neon-line-width": "4px",
+  /** Set to 0ms when the user prefers reduced motion. */
+  "duration-transition": "150ms",
+} as const satisfies Record<string, string>;

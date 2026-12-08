@@ -1,0 +1,525 @@
+---
+import AreaCard from "../components/AreaCard.astro";
+import Chamfer from "../components/Chamfer.astro";
+import Base from "../layouts/Base.astro";
+import { contrastPairs, formatRatio } from "../design/contrast.ts";
+import { fontVariable } from "../design/fonts.ts";
+import {
+  areas,
+  backgrounds,
+  decoratives,
+  effects,
+  fonts,
+  foregrounds,
+  resolve,
+  shape,
+  spacing,
+  typeScale,
+  type AreaName,
+  type ContrastLevel,
+  type FontRoleName,
+} from "../design/tokens.ts";
+
+type SemanticColor =
+  | keyof typeof backgrounds
+  | keyof typeof foregrounds
+  | keyof typeof decoratives;
+
+const title = "Design system";
+
+/** What each semantic color is for; one entry per token, checked by type. */
+const colorUsage: Record<SemanticColor, string> = {
+  "bg-page": "Fundo da página.",
+  "bg-surface": "Fundo de cards e blocos.",
+  text: "Texto principal.",
+  "text-muted": "Texto secundário e legendas.",
+  "text-software": "Texto em destaque na área de software.",
+  "text-ai-software": "Texto em destaque na área de software com IA.",
+  "text-ai-products": "Texto em destaque na área de produtos de IA.",
+  "border-control": "Borda de elementos de interface.",
+  focus: "Indicador de foco do teclado.",
+  divider: "Divisores e bordas decorativas.",
+  "neon-software": "Detalhe decorativo da área de software.",
+  "neon-ai-software": "Detalhe decorativo da área de software com IA.",
+  "neon-ai-products": "Detalhe decorativo da área de produtos de IA.",
+};
+
+const colorGroups: Array<{
+  title: string;
+  note: string;
+  tokens: Array<{ name: SemanticColor; value: string }>;
+}> = [
+  {
+    title: "Fundos",
+    note: "Superfícies sobre as quais o texto e a interface aparecem.",
+    tokens: Object.entries(backgrounds).map(([name, primitive]) => ({
+      name: name as SemanticColor,
+      value: resolve(primitive),
+    })),
+  },
+  {
+    title: "Texto e interface",
+    note: "Cada uma declara os fundos em que é usada; o build confere o contraste de todos os pares.",
+    tokens: Object.entries(foregrounds).map(([name, token]) => ({
+      name: name as SemanticColor,
+      value: resolve(token.value),
+    })),
+  },
+  {
+    title: "Decorativas",
+    note: "Nunca carregam texto ou informação sozinhas; por isso ficam fora da checagem de contraste.",
+    tokens: Object.entries(decoratives).map(([name, primitive]) => ({
+      name: name as SemanticColor,
+      value: resolve(primitive),
+    })),
+  },
+];
+
+const levelLabel: Record<ContrastLevel, string> = {
+  text: "Texto",
+  largeText: "Texto grande",
+  ui: "Interface",
+};
+
+const decimal = (value: number | string) => String(value).replace(".", ",");
+const pairs = contrastPairs();
+
+const roleLabel: Record<FontRoleName, string> = {
+  heading: "Títulos",
+  body: "Texto",
+  code: "Código",
+};
+
+const areaLabel: Record<AreaName, string> = {
+  software: "Software",
+  "ai-software": "Software com IA",
+  "ai-products": "Produtos de IA",
+};
+
+const sections = [
+  { id: "paleta", label: "Paleta" },
+  { id: "contraste", label: "Contraste" },
+  { id: "tipografia", label: "Tipografia" },
+  { id: "espacamento", label: "Espaçamento" },
+  { id: "forma", label: "Forma" },
+  { id: "efeitos", label: "Efeitos" },
+  { id: "componentes", label: "Componentes" },
+];
+---
+
+<Base title={`${title} · Marise Santana`}>
+  <main>
+    <p class="back">
+      <a href="/">Início</a>
+    </p>
+    <h1>{title}</h1>
+    <p class="lead">
+      Todos os valores desta página vêm dos tokens em
+      <code>src/design/tokens.ts</code>. Os contrastes são calculados pela
+      fórmula da WCAG 2.2, a mesma que o build usa para barrar pares abaixo do
+      mínimo.
+    </p>
+    <nav aria-label="Seções">
+      <ul class="toc">
+        {sections.map(({ id, label }) => (
+          <li>
+            <a href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section id="paleta" aria-labelledby="paleta-titulo">
+      <h2 id="paleta-titulo">Paleta</h2>
+      {colorGroups.map((group) => (
+        <>
+          <h3>{group.title}</h3>
+          <p class="muted">{group.note}</p>
+          <ul class="swatches">
+            {group.tokens.map(({ name, value }) => (
+              <li>
+                <Chamfer size="sm">
+                  <div
+                    class="swatch"
+                    style={`background: var(--color-${name})`}
+                  />
+                  <div class="swatch-info">
+                    <code>--color-{name}</code>
+                    <span class="hex">{value}</span>
+                    <span class="muted">{colorUsage[name]}</span>
+                  </div>
+                </Chamfer>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+
+    <section id="contraste" aria-labelledby="contraste-titulo">
+      <h2 id="contraste-titulo">Contraste</h2>
+      <p class="muted">
+        Valores truncados em duas casas, para nunca parecerem maiores do que
+        são. Mínimos: texto 4,5:1; texto grande, interface e foco 3:1.
+      </p>
+      <div
+        class="table-scroll"
+        tabindex="0"
+        role="region"
+        aria-labelledby="contraste-titulo"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Amostra</th>
+              <th scope="col">Cor</th>
+              <th scope="col">Fundo</th>
+              <th scope="col">Contraste</th>
+              <th scope="col">Mínimo</th>
+              <th scope="col">Nível</th>
+              <th scope="col">Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pairs.map((pair) => (
+              <tr>
+                <td>
+                  <span
+                    class:list={[
+                      "sample",
+                      { "sample-ui": pair.level === "ui" },
+                    ]}
+                    style={`color: var(--color-${pair.foreground}); background: var(--color-${pair.background}); border-color: var(--color-${pair.foreground})`}
+                  >
+                    Aa
+                  </span>
+                </td>
+                <td>
+                  <code>{pair.foreground}</code>
+                </td>
+                <td>
+                  <code>{pair.background}</code>
+                </td>
+                <td class="number">{decimal(formatRatio(pair.ratio))}:1</td>
+                <td class="number">{decimal(pair.minimum)}:1</td>
+                <td>{levelLabel[pair.level]}</td>
+                <td>{pair.passes ? "Passa" : "Não passa"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tipografia" aria-labelledby="tipografia-titulo">
+      <h2 id="tipografia-titulo">Tipografia</h2>
+      <h3>Famílias</h3>
+      <ul class="plain">
+        {Object.entries(fonts).map(([role, token]) => (
+          <li>
+            <strong>{roleLabel[role as FontRoleName]}:</strong>
+            <span
+              style={`font-family: var(${fontVariable(role as FontRoleName)})`}
+            >
+              {token.family}
+            </span>
+            <span class="muted">
+              {" "}
+              · arquivos{" "}
+              {token.files
+                .map(
+                  ({ weight, style }) =>
+                    `${weight}${style === "italic" ? " itálico" : ""}`,
+                )
+                .join(", ")}
+              · peso padrão {token.weight}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <h3>Escala</h3>
+      <ul class="type-scale">
+        {Object.entries(typeScale).map(([step, token]) => (
+          <li>
+            <span
+              class="type-sample"
+              style={`font-family: var(--font-${token.role}); font-weight: var(--font-weight-${token.role}); font-size: var(--text-${step}-size); line-height: var(--text-${step}-line-height)`}
+            >
+              Engenharia de contexto
+            </span>
+            <span class="muted">
+              <code>--text-{step}</code> · {token.size} · altura de linha{" "}
+              {decimal(token.lineHeight)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="espacamento" aria-labelledby="espacamento-titulo">
+      <h2 id="espacamento-titulo">Espaçamento</h2>
+      <p class="muted">Escala em múltiplos de 4 px.</p>
+      <ul class="spacing">
+        {Object.entries(spacing).map(([step, value]) => (
+          <li>
+            <code>--space-{step}</code>
+            <span class="muted">{value}</span>
+            <span class="bar" style={`width: var(--space-${step})`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="forma" aria-labelledby="forma-titulo">
+      <h2 id="forma-titulo">Forma</h2>
+      <ul class="plain">
+        {Object.entries(shape).map(([name, value]) => (
+          <li>
+            <code>--{name}</code> <span class="muted">{value}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="shape-row">
+        <Chamfer size="sm">
+          <p class="shape-demo">Canto chanfrado pequeno</p>
+        </Chamfer>
+        <Chamfer size="md">
+          <p class="shape-demo">Canto chanfrado médio</p>
+        </Chamfer>
+        <p class="shape-demo focus-demo">Anel de foco</p>
+      </div>
+    </section>
+
+    <section id="efeitos" aria-labelledby="efeitos-titulo">
+      <h2 id="efeitos-titulo">Efeitos</h2>
+      <ul class="plain">
+        {Object.entries(effects).map(([name, value]) => (
+          <li>
+            <code>--{name}</code> <span class="muted">{value}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted">
+        Com movimento reduzido no sistema, a duração das transições vai a zero.
+      </p>
+      <ul class="neon-lines">
+        {Object.entries(areas).map(([area, token]) => (
+          <li>
+            <span
+              class="neon-line"
+              style={`background: var(--color-${token.neon})`}
+            />
+            <span class="muted">{areaLabel[area as AreaName]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="componentes" aria-labelledby="componentes-titulo">
+      <h2 id="componentes-titulo">Componentes</h2>
+      <h3>Link</h3>
+      <p>
+        Links usam a cor do texto, sublinhado e anel de foco:
+        <a href="#componentes">exemplo de link</a>.
+      </p>
+      <h3>Card de área</h3>
+      <div class="cards">
+        {Object.keys(areas).map((area) => (
+          <AreaCard area={area as AreaName} title={areaLabel[area as AreaName]}>
+            <p class="muted">
+              Título na cor de texto da área e linha no neon da área.
+            </p>
+          </AreaCard>
+        ))}
+      </div>
+      <h3>Código</h3>
+      <p>
+        Código em linha: <code>npm run build</code>.
+      </p>
+      <Chamfer size="sm">
+        <pre tabindex="0" aria-label="Exemplo de bloco de código"><code>npm ci
+npm run build</code></pre>
+      </Chamfer>
+    </section>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  section {
+    margin-top: var(--space-8);
+  }
+
+  h3 {
+    margin-top: var(--space-6);
+  }
+
+  .back {
+    margin-bottom: var(--space-5);
+  }
+
+  .lead {
+    max-width: 42rem;
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+  }
+
+  .toc,
+  .plain,
+  .swatches,
+  .type-scale,
+  .spacing,
+  .neon-lines {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .plain li {
+    margin-bottom: var(--space-2);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .swatch {
+    height: var(--space-8);
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .swatch-info {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+  }
+
+  .swatch-info code {
+    font-size: var(--text-small-size);
+    overflow-wrap: anywhere;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line-height);
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-divider);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td code {
+    font-size: var(--text-small-size);
+  }
+
+  .number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sample {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid transparent;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+  }
+
+  .sample.sample-ui {
+    border-width: var(--focus-width);
+  }
+
+  .type-scale li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) 0;
+    border-bottom: var(--border-width) solid var(--color-divider);
+  }
+
+  .type-sample {
+    overflow-wrap: anywhere;
+  }
+
+  .spacing li {
+    display: grid;
+    grid-template-columns: 7rem 4.5rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .bar {
+    display: block;
+    height: var(--space-4);
+    background: var(--color-neon-software);
+  }
+
+  .shape-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
+  .shape-demo {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .focus-demo {
+    background: var(--color-bg-surface);
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .neon-lines li {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .neon-line {
+    display: block;
+    height: var(--neon-line-width);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    overflow-x: auto;
+  }
+</style>

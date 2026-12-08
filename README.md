@@ -16,8 +16,9 @@ verificação são de Marise.
 
 ## Estado atual
 Marco atual: v0.2 (Base técnica e design system). A v0.1 entregou o contexto
-do projeto, o processo e a varredura de segredos. O projeto Astro já compila;
-os tokens e o design system ainda estão em andamento. Todos os marcos estão na
+do projeto, o processo e a varredura de segredos. A v0.2 traz o projeto
+Astro, os hooks do agente, o CI, os tokens com checagem de contraste, as
+fontes e a página do design system. Todos os marcos estão na
 [spec do projeto](docs/specs/0000-projeto.md).
 
 ## Como o projeto é conduzido
@@ -44,8 +45,9 @@ Arquivos que orientam o trabalho:
 ## Estrutura
 | Caminho | Conteúdo |
 |---|---|
-| [`src/pages/`](src/pages/) | páginas do site |
-| [`src/design/`](src/design/) | tokens de cor e fonte, cálculo de contraste e configuração de fontes |
+| [`src/pages/`](src/pages/) | páginas do site, incluindo o design system |
+| [`src/layouts/`](src/layouts/) e [`src/components/`](src/components/) | layout base e componentes |
+| [`src/design/`](src/design/) | tokens de design, cálculo de contraste e configuração de fontes |
 | [`scripts/`](scripts/) | checagens do build |
 | [`docs/specs/`](docs/specs/) | specs, uma por funcionalidade |
 | [`docs/adr/`](docs/adr/) | registros de decisão |
@@ -61,7 +63,7 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 |---|---|
 | `npm ci` | instala as dependências do lockfile |
 | `npm run dev` | servidor local de desenvolvimento |
-| `npm run build` | confere o contraste, gera o site estático em `dist/` e confere que não há JavaScript |
+| `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
 | `npm run format` | formata o código com o Prettier |
@@ -81,6 +83,9 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   2.2 (4,5:1 para texto, 3:1 para texto grande e interface). O
   `npm run build` começa pela [checagem](scripts/check-contrast.ts) e falha
   com o par, o valor e o mínimo.
+- **Só tokens:** a [checagem](scripts/check-tokens.mjs) falha se um `.astro`
+  ou `.css` fora de `src/design/` tiver cor literal (hex, `rgb()` ou
+  `hsl()`); páginas e componentes usam só as variáveis dos tokens.
 - **Zero JavaScript:** o `npm run build` termina com uma
   [checagem](scripts/check-no-js.mjs) que falha se o `dist/` tiver arquivo
   `.js`, `<script>` (exceto JSON-LD), atributo `on*` ou URL `javascript:`.
@@ -113,8 +118,10 @@ merge commit. Each milestone ends with a tag. Project scope and milestones:
 [`CLAUDE.md`](CLAUDE.md). Stack decision: [`docs/adr/0001-stack.md`](docs/adr/0001-stack.md).
 AI mistakes log: [`docs/ai-log.md`](docs/ai-log.md). Secrets are scanned with
 gitleaks on pre-commit and in CI; CI also checks formatting, types and the
-build, which fails if a color pair is below the WCAG contrast minimum or if
-any JavaScript reaches the output.
+build, which fails if a color pair is below the WCAG contrast minimum, if a
+color is hard-coded outside the design tokens, or if any JavaScript reaches
+the output. The `/design-system/` page is generated from the tokens and shows
+the calculated contrast of every color pair.
 
 Current milestone: v0.2 (Technical base and design system). The site is a
 static Astro build with strict TypeScript and no client-side JavaScript; fonts

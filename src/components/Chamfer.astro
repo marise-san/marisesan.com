@@ -1,0 +1,37 @@
+---
+// Box with the top-right corner cut, and a border that follows the cut.
+interface Props {
+  size?: "sm" | "md";
+}
+
+const { size = "md" } = Astro.props;
+---
+
+<div class="chamfer" style={`--chamfer: var(--chamfer-${size})`}>
+  <div class="chamfer-inner">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .chamfer,
+  .chamfer-inner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--chamfer)) 0,
+      100% var(--chamfer),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .chamfer {
+    padding: var(--border-width);
+    background: var(--color-divider);
+  }
+
+  .chamfer-inner {
+    height: 100%;
+    background: var(--color-bg-surface);
+  }
+</style>
