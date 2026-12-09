@@ -10,6 +10,12 @@ export const htmlLang: Record<Locale, string> = {
   en: "en",
 };
 
+/** Value of the Open Graph `og:locale` property. */
+export const ogLocale: Record<Locale, string> = {
+  "pt-br": "pt_BR",
+  en: "en_US",
+};
+
 /** Route that is the same page in every language, without locale prefix. */
 export type PagePath = "/" | "/design-system/";
 

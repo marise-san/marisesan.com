@@ -57,6 +57,7 @@ const area = z.strictObject({
 const home = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/home" }),
   schema: z.strictObject({
+    meta: z.strictObject({ title: text, description: text }),
     hero: z.strictObject({
       name: text,
       role: text,

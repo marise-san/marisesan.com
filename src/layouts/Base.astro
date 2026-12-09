@@ -1,11 +1,15 @@
 ---
 import { Font } from "astro:assets";
+import { SITE_INDEX } from "astro:env/server";
 import type { CssVariable } from "astro:assets";
 import { fontVariable } from "../design/fonts.ts";
 import { fonts, type FontRoleName } from "../design/tokens.ts";
 import {
+  defaultLocale,
   htmlLang,
+  locales,
   localizedPath,
+  ogLocale,
   otherLocale,
   type Locale,
   type PagePath,
@@ -14,12 +18,27 @@ import { ui } from "../i18n/ui.ts";
 
 interface Props {
   title: string;
+  description: string;
   locale: Locale;
   /** Same route in every language, used for links and the language switch. */
   path: PagePath;
+  /** Structured data for the page, rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, locale, path } = Astro.props;
+const { title, description, locale, path, jsonLd } = Astro.props;
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const canonical = absolute(localizedPath(locale, path));
+const alternates = [
+  ...locales.map((code) => ({
+    hreflang: htmlLang[code],
+    href: absolute(localizedPath(code, path)),
+  })),
+  { hreflang: "x-default", href: absolute(localizedPath(defaultLocale, path)) },
+];
+const shareImage = absolute("/og.png");
+// "<" is escaped so the JSON can never close the script element.
+const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll("<", "\\u003c");
 const t = ui[locale].layout;
 const other = otherLocale(locale);
 const repository = "https://github.com/marise-san/marisesan.com";
@@ -38,6 +57,27 @@ const fontRoles = Object.entries(fonts).map(([role, token]) => ({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {!SITE_INDEX && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marise Santana" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLdText && (
+      <script is:inline type="application/ld+json" set:html={jsonLdText} />
+    )}
     {fontRoles.map(({ cssVariable, preload }) => (
       <Font
         cssVariable={cssVariable}

@@ -32,7 +32,8 @@ código; Markdown não é formatado.
   fontes do Astro (`fonts.ts`). O visual muda só em `tokens.ts`; fora de
   `src/design/`, nada de cor literal, só as variáveis dos semânticos.
 - `scripts/`: checagens do build (`check-contrast.ts`, `check-tokens.mjs`,
-  `check-no-js.mjs`, `check-confidential.mjs`).
+  `check-no-js.mjs`, `check-confidential.mjs`, `check-seo.mjs`) e geração
+  da imagem de compartilhamento (`og-image.ts`).
 - `docs/specs/`: uma spec por funcionalidade (`NNNN-nome.md`); modelo em
   `docs/specs/modelo.md`.
 - `docs/adr/`: decisões questionáveis.
@@ -47,7 +48,11 @@ código; Markdown não é formatado.
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`
   (falha com par de cores abaixo do contraste mínimo, cor literal fora de
   `src/design/`, JavaScript no `dist/` ou IP, e-mail, porta, domínio
-  interno ou caminho de servidor no `dist/`).
+  interno ou caminho de servidor no `dist/`, ou página sem metadados).
+- Indexação: o build gera `noindex` em todas as páginas, a menos que
+  `SITE_INDEX=true`; só o build de produção (v1.0) usa a variável.
+- Imagem de compartilhamento: `npm run og` regera `public/og.png` com Edge
+  ou Chrome headless; rodar quando o visual mudar e versionar o PNG.
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
