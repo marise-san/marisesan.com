@@ -70,9 +70,10 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 |---|---|
 | `npm ci` | instala as dependências do lockfile |
 | `npm run dev` | servidor local de desenvolvimento |
-| `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript nem dados de infraestrutura |
+| `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript nem dados de infraestrutura e que toda página tem metadados; sem `SITE_INDEX=true`, as páginas saem com `noindex` |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
+| `npm run og` | regera a imagem de compartilhamento (`public/og.png`) com Edge ou Chrome headless |
 | `npm run format` | formata o código com o Prettier |
 | `npm run format:check` | confere a formatação sem alterar arquivos |
 
@@ -102,6 +103,10 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 - **Confidencialidade:** outra [checagem](scripts/check-confidential.mjs)
   falha se o texto do `dist/` tiver IP, e-mail, host com porta, domínio
   interno ou caminho de servidor.
+- **Metadados:** a [checagem](scripts/check-seo.mjs) falha se uma página
+  ficar sem título, descrição, canonical, `hreflang`, Open Graph ou com a
+  meta `robots` diferente do esperado: `noindex` por padrão, liberado só
+  com `SITE_INDEX=true`.
 - **CI:** em cada PR e em cada push na `main`, dois workflows rodam. O
   [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
   a formatação, os tipos e o build. O [`secrets`](.github/workflows/secrets.yml)
@@ -134,8 +139,9 @@ gitleaks on pre-commit and in CI; CI also checks formatting, types and the
 build, which fails if content breaks its schema or a language misses an item,
 if a color pair is below the WCAG contrast minimum, if a
 color is hard-coded outside the design tokens, if any JavaScript reaches
-the output, or if the output shows an IP, e-mail, port, internal domain or
-server path. The `/design-system/` page is generated from the tokens and shows
+the output, if the output shows an IP, e-mail, port, internal domain or
+server path, or if a page lacks its metadata. Pages are `noindex` unless the
+build sets `SITE_INDEX=true`. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 
 Current milestone: v0.3 (Content and home page). The site is a

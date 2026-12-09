@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-contrast.ts && node scripts/check-tokens.mjs && astro build && node scripts/check-no-js.mjs && node scripts/check-confidential.mjs",
+    "build": "node scripts/check-contrast.ts && node scripts/check-tokens.mjs && astro build && node scripts/check-no-js.mjs && node scripts/check-confidential.mjs && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "og": "node scripts/og-image.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

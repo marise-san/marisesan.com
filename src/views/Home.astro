@@ -5,9 +5,9 @@ import Stack from "../components/Stack.astro";
 import Timeline from "../components/Timeline.astro";
 import AreaIndex from "../components/work/AreaIndex.astro";
 import AreaSection from "../components/work/AreaSection.astro";
-import { getHome } from "../content/home.ts";
+import { getHome, profileLinks } from "../content/home.ts";
 import Base from "../layouts/Base.astro";
-import type { Locale } from "../i18n/locales.ts";
+import { localizedPath, type Locale } from "../i18n/locales.ts";
 import { ui } from "../i18n/ui.ts";
 
 interface Props {
@@ -17,9 +17,28 @@ interface Props {
 const { locale } = Astro.props;
 const content = await getHome(locale);
 const areaNames = ui[locale].areas;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: content.hero.name,
+  url: new URL(localizedPath(locale, "/"), Astro.site).href,
+  jobTitle: content.hero.role,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Fortaleza",
+    addressCountry: "BR",
+  },
+  sameAs: [profileLinks.linkedin, profileLinks.github],
+};
 ---
 
-<Base title={content.hero.name} locale={locale} path="/">
+<Base
+  title={content.meta.title}
+  description={content.meta.description}
+  locale={locale}
+  path="/"
+  jsonLd={person}
+>
   <Hero hero={content.hero} />
   <AreaIndex
     title={content.areas.title}

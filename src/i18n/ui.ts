@@ -34,10 +34,13 @@ export interface UiStrings {
     /** Name of this language, shown on the link that leads to it. */
     readonly languageName: string;
     readonly sourceCode: string;
+    /** Alternative text of the share image (og:image:alt). */
+    readonly shareImageAlt: string;
   };
   readonly areas: Record<AreaName, string>;
   readonly designSystem: {
     readonly title: string;
+    readonly description: string;
     /** Text before and after the tokens file path. */
     readonly lead: readonly [string, string];
     readonly sectionsLabel: string;
@@ -94,6 +97,8 @@ export const ui: Record<Locale, UiStrings> = {
       designSystem: "Design system",
       languageName: "Português",
       sourceCode: "Código-fonte no GitHub",
+      shareImageAlt:
+        "Marise Santana, com barras ciano, magenta e amarela e o endereço marisesan.com.",
     },
     areas: {
       software: "Software",
@@ -102,6 +107,8 @@ export const ui: Record<Locale, UiStrings> = {
     },
     designSystem: {
       title: "Design system",
+      description:
+        "Design system do site, gerado dos tokens: paleta com contraste WCAG calculado, tipografia, espaçamento, forma e efeitos.",
       lead: [
         "Todos os valores desta página vêm dos tokens em",
         "Os contrastes são calculados pela fórmula da WCAG 2.2, a mesma que o build usa para barrar pares abaixo do mínimo.",
@@ -203,6 +210,8 @@ export const ui: Record<Locale, UiStrings> = {
       designSystem: "Design system",
       languageName: "English",
       sourceCode: "Source code on GitHub",
+      shareImageAlt:
+        "Marise Santana, with cyan, magenta and yellow bars and the address marisesan.com.",
     },
     areas: {
       software: "Software",
@@ -211,6 +220,8 @@ export const ui: Record<Locale, UiStrings> = {
     },
     designSystem: {
       title: "Design system",
+      description:
+        "The site's design system, generated from its tokens: palette with calculated WCAG contrast, typography, spacing, shape and effects.",
       lead: [
         "Every value on this page comes from the tokens in",
         "Contrast ratios use the WCAG 2.2 formula, the same one the build uses to reject pairs below the minimum.",
