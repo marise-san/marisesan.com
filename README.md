@@ -15,10 +15,14 @@ verificação são de Marise.
 *English summary [below](#english-summary).*
 
 ## Estado atual
-Marco atual: v0.2 (Base técnica e design system). A v0.1 entregou o contexto
-do projeto, o processo e a varredura de segredos. A v0.2 traz o projeto
+Marco atual: v0.3 (Conteúdo e página inicial). A v0.1 entregou o contexto
+do projeto, o processo e a varredura de segredos. A v0.2 trouxe o projeto
 Astro, os hooks do agente, o CI, os tokens com checagem de contraste, as
-fontes e a página do design system. Todos os marcos estão na
+fontes e a página do design system. A v0.3 traz a página inicial em
+português e inglês, com textos em YAML validados por esquema, as áreas de
+atuação e os trabalhos com diagramas em HTML e CSS, a checagem de
+confidencialidade no build e o acabamento visual só com CSS, desligado com
+movimento reduzido. Todos os marcos estão na
 [spec do projeto](docs/specs/0000-projeto.md).
 
 ## Como o projeto é conduzido
@@ -134,8 +138,11 @@ the output, or if the output shows an IP, e-mail, port, internal domain or
 server path. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 
-Current milestone: v0.2 (Technical base and design system). The site is a
-static Astro build with strict TypeScript and no client-side JavaScript; fonts
+Current milestone: v0.3 (Content and home page). The site is a
+static Astro build with strict TypeScript and no client-side JavaScript. The
+home page, in Portuguese and English, comes from schema-validated YAML, with
+work areas, diagrams in plain HTML and CSS, and CSS-only animations that are
+turned off when the user prefers reduced motion. Fonts
 are self-hosted from Fontsource packages (Latin subset, preloaded, with
 metric-adjusted fallbacks). Run
 it with `npm ci` and `npm run dev` (Node 26).
