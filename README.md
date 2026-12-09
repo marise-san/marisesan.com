@@ -120,8 +120,14 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
   a formatação, os tipos e o build; depois, o job `lighthouse` refaz o build,
   roda o Lighthouse e guarda os relatórios como artefato do run. O
-  [`secrets`](.github/workflows/secrets.yml) verifica todo o histórico com o gitleaks em versão e checksum fixos. O
-  merge na `main` exige os três checks verdes.
+  [`secrets`](.github/workflows/secrets.yml) verifica todo o histórico com o
+  gitleaks em versão e checksum fixos. O merge na `main` exige os três checks
+  verdes.
+- **Publicação de teste:** depois de cada merge, o job `deploy` publica em
+  `novo.marisesan.com` o mesmo `dist/` que passou pelas checagens e confere
+  que as páginas respondem com HTTPS e `noindex`. Os dados de acesso ficam
+  só nos secrets de um environment restrito à `main`, e a chave do deploy só
+  consegue gravar na pasta do site.
 
 ## Licença
 O código, as configurações e a documentação do processo estão sob a
@@ -153,7 +159,9 @@ the output, if the output shows an IP, e-mail, port, internal domain or
 server path, if a page lacks its metadata, or if the sitemap and robots.txt
 do not match the built pages. Lighthouse CI then measures every page and
 fails below 95 in performance or 100 in accessibility, best practices and
-SEO. Pages are `noindex` unless the
+SEO. After each merge, the build that passed is published to
+`novo.marisesan.com`, with a key that can only write to the site folder.
+Pages are `noindex` unless the
 build sets `SITE_INDEX=true`. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 

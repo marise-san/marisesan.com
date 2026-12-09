@@ -40,8 +40,8 @@ código; Markdown não é formatado.
 - `docs/adr/`: decisões questionáveis.
 - `docs/ai-log.md`: erros reais da IA e o que passou a evitá-los.
 - `.githooks/`: hook de pre-commit com gitleaks.
-- `.github/`: workflows `ci` (com o job `lighthouse`) e `secrets`, e modelo
-  de PR.
+- `.github/`: workflows `ci` (com os jobs `lighthouse` e `deploy`) e
+  `secrets`, e modelo de PR.
 - `lighthouserc.json`: páginas medidas e notas mínimas do Lighthouse.
 - `.claude/settings.json`: permissões do agente e hooks.
 - `.claude/hooks/`: formata cada arquivo editado com o Prettier e, ao fim do
@@ -64,6 +64,12 @@ código; Markdown não é formatado.
   é pulado porque o `noindex` do teste é proposital. No Windows, apontar
   `CHROME_PATH` para o Chrome (o Edge não abre pelo launcher). Relatórios
   em `.lighthouseci/`, fora do Git.
+- Deploy de teste: cada push na `main` publica o `dist/` aprovado em
+  `novo.marisesan.com` (job `deploy`, depois de `ci` e `lighthouse`) e
+  confere HTTPS e `noindex`. Endereço, porta, usuário, chave e
+  `known_hosts` ficam só nos secrets do environment `test`; no servidor, a
+  chave só roda `rrsync` na pasta do site. O agente não cadastra nem lê
+  esses valores. Rollback de versão: PR de revert.
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
