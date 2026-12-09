@@ -54,6 +54,7 @@ const fontRoles = Object.entries(fonts).map(([role, token]) => ({
     <title>{title}</title>
     <meta name="description" content={description} />
     {!SITE_INDEX && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {alternates.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />

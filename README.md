@@ -61,6 +61,7 @@ Arquivos que orientam o trabalho:
 | [`docs/ai-log.md`](docs/ai-log.md) | registro de erros da IA |
 | [`.githooks/`](.githooks/) | hook de pre-commit |
 | [`.github/`](.github/) | workflows de CI e modelo de PR |
+| [`lighthouserc.json`](lighthouserc.json) | páginas medidas e notas mínimas do Lighthouse |
 | [`.claude/`](.claude/) | permissões e hooks do agente |
 
 ## Como rodar
@@ -73,6 +74,7 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 | `npm run build` | confere o contraste e as cores literais, gera o site estático em `dist/` e confere que não há JavaScript nem dados de infraestrutura e que toda página tem metadados; sem `SITE_INDEX=true`, as páginas saem com `noindex` |
 | `npm run preview` | serve o build localmente |
 | `npm run check` | checa os tipos |
+| `npm run lighthouse` | mede o `dist/` com o Lighthouse e falha abaixo das notas mínimas (requer Chrome; no Windows, `CHROME_PATH`) |
 | `npm run og` | regera a imagem de compartilhamento (`public/og.png`) com Edge ou Chrome headless |
 | `npm run format` | formata o código com o Prettier |
 | `npm run format:check` | confere a formatação sem alterar arquivos |
@@ -109,11 +111,17 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
   com `SITE_INDEX=true`. Também confere que o sitemap lista exatamente as
   páginas do build, com os pares de idioma, e que o `robots.txt` só anuncia
   o sitemap com `SITE_INDEX=true`.
+- **Lighthouse:** o [Lighthouse CI](lighthouserc.json) mede as quatro
+  páginas no perfil mobile, três vezes cada, e falha se a mediana ficar
+  abaixo de 95 em desempenho ou de 100 em acessibilidade, boas práticas e
+  SEO. A auditoria `is-crawlable` é pulada porque o `noindex` do teste é
+  proposital e já é conferido pela checagem de metadados.
 - **CI:** em cada PR e em cada push na `main`, dois workflows rodam. O
   [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
-  a formatação, os tipos e o build. O [`secrets`](.github/workflows/secrets.yml)
-  verifica todo o histórico com o gitleaks em versão e checksum fixos. O
-  merge na `main` exige os dois checks verdes.
+  a formatação, os tipos e o build; depois, o job `lighthouse` refaz o build,
+  roda o Lighthouse e guarda os relatórios como artefato do run. O
+  [`secrets`](.github/workflows/secrets.yml) verifica todo o histórico com o gitleaks em versão e checksum fixos. O
+  merge na `main` exige os três checks verdes.
 
 ## Licença
 O código, as configurações e a documentação do processo estão sob a
@@ -143,7 +151,9 @@ if a color pair is below the WCAG contrast minimum, if a
 color is hard-coded outside the design tokens, if any JavaScript reaches
 the output, if the output shows an IP, e-mail, port, internal domain or
 server path, if a page lacks its metadata, or if the sitemap and robots.txt
-do not match the built pages. Pages are `noindex` unless the
+do not match the built pages. Lighthouse CI then measures every page and
+fails below 95 in performance or 100 in accessibility, best practices and
+SEO. Pages are `noindex` unless the
 build sets `SITE_INDEX=true`. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 

@@ -16,7 +16,7 @@ código; Markdown não é formatado.
 ## Pastas
 - `src/pages/`: rotas, uma por idioma (`/` e `/en/`), com poucas linhas cada;
   `tokens.css.ts` gera as variáveis CSS; `sitemap.xml.ts` e `robots.txt.ts`
-  geram o sitemap e o robots.
+  geram o sitemap e o robots; `favicon.svg.ts` gera o favicon dos tokens.
 - `src/views/`: a montagem de cada página, compartilhada pelos dois idiomas.
 - `src/content/`: textos do site, um YAML por idioma (`home/pt-br.yaml` e
   `home/en.yaml`); o esquema está em `src/content.config.ts`. Campo ausente
@@ -40,7 +40,9 @@ código; Markdown não é formatado.
 - `docs/adr/`: decisões questionáveis.
 - `docs/ai-log.md`: erros reais da IA e o que passou a evitá-los.
 - `.githooks/`: hook de pre-commit com gitleaks.
-- `.github/`: workflows `ci` e `secrets`, e modelo de PR.
+- `.github/`: workflows `ci` (com o job `lighthouse`) e `secrets`, e modelo
+  de PR.
+- `lighthouserc.json`: páginas medidas e notas mínimas do Lighthouse.
 - `.claude/settings.json`: permissões do agente e hooks.
 - `.claude/hooks/`: formata cada arquivo editado com o Prettier e, ao fim do
   turno com código editado, roda `npm run check`; erro volta ao agente.
@@ -56,6 +58,12 @@ código; Markdown não é formatado.
   `robots.txt` sempre permite o rastreio, para o `noindex` ser lido.
 - Imagem de compartilhamento: `npm run og` regera `public/og.png` com Edge
   ou Chrome headless; rodar quando o visual mudar e versionar o PNG.
+- Lighthouse: `npm run lighthouse`, depois do build, mede as quatro páginas
+  (mobile, mediana de três execuções) e falha abaixo das notas mínimas:
+  desempenho 95; acessibilidade, boas práticas e SEO 100. `is-crawlable`
+  é pulado porque o `noindex` do teste é proposital. No Windows, apontar
+  `CHROME_PATH` para o Chrome (o Edge não abre pelo launcher). Relatórios
+  em `.lighthouseci/`, fora do Git.
 - Tipos: `npm run check`. Formatação: `npm run format` e
   `npm run format:check`.
 - Ativar o hook em um clone novo: `git config core.hooksPath .githooks`
