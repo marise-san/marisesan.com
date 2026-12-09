@@ -106,7 +106,9 @@ Requer Node 26 (versão em [`.nvmrc`](.nvmrc)).
 - **Metadados:** a [checagem](scripts/check-seo.mjs) falha se uma página
   ficar sem título, descrição, canonical, `hreflang`, Open Graph ou com a
   meta `robots` diferente do esperado: `noindex` por padrão, liberado só
-  com `SITE_INDEX=true`.
+  com `SITE_INDEX=true`. Também confere que o sitemap lista exatamente as
+  páginas do build, com os pares de idioma, e que o `robots.txt` só anuncia
+  o sitemap com `SITE_INDEX=true`.
 - **CI:** em cada PR e em cada push na `main`, dois workflows rodam. O
   [`ci`](.github/workflows/ci.yml) instala as dependências do lockfile e roda
   a formatação, os tipos e o build. O [`secrets`](.github/workflows/secrets.yml)
@@ -140,7 +142,8 @@ build, which fails if content breaks its schema or a language misses an item,
 if a color pair is below the WCAG contrast minimum, if a
 color is hard-coded outside the design tokens, if any JavaScript reaches
 the output, if the output shows an IP, e-mail, port, internal domain or
-server path, or if a page lacks its metadata. Pages are `noindex` unless the
+server path, if a page lacks its metadata, or if the sitemap and robots.txt
+do not match the built pages. Pages are `noindex` unless the
 build sets `SITE_INDEX=true`. The `/design-system/` page is generated from the tokens and shows
 the calculated contrast of every color pair.
 

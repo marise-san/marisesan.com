@@ -16,12 +16,29 @@ export const ogLocale: Record<Locale, string> = {
   en: "en_US",
 };
 
-/** Route that is the same page in every language, without locale prefix. */
-export type PagePath = "/" | "/design-system/";
+/** Routes that are the same page in every language, without locale prefix. */
+export const pagePaths = ["/", "/design-system/"] as const;
+export type PagePath = (typeof pagePaths)[number];
 
 /** URL of a page in a given language. */
 export function localizedPath(locale: Locale, path: PagePath): string {
   return locale === defaultLocale ? path : `/${locale}${path}`;
+}
+
+/** Absolute URLs of a page in every language, plus x-default. */
+export function pageAlternates(
+  path: PagePath,
+  site: URL | string,
+): Array<{ hreflang: string; href: string }> {
+  const absolute = (locale: Locale) =>
+    new URL(localizedPath(locale, path), site).href;
+  return [
+    ...locales.map((locale) => ({
+      hreflang: htmlLang[locale],
+      href: absolute(locale),
+    })),
+    { hreflang: "x-default", href: absolute(defaultLocale) },
+  ];
 }
 
 /** The other language; the site has exactly two. */
