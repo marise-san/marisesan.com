@@ -5,12 +5,11 @@ import type { CssVariable } from "astro:assets";
 import { fontVariable } from "../design/fonts.ts";
 import { fonts, type FontRoleName } from "../design/tokens.ts";
 import {
-  defaultLocale,
   htmlLang,
-  locales,
   localizedPath,
   ogLocale,
   otherLocale,
+  pageAlternates,
   type Locale,
   type PagePath,
 } from "../i18n/locales.ts";
@@ -27,15 +26,11 @@ interface Props {
 }
 
 const { title, description, locale, path, jsonLd } = Astro.props;
-const absolute = (url: string) => new URL(url, Astro.site).href;
+const site = Astro.site;
+if (!site) throw new Error("Defina site no astro.config.mjs.");
+const absolute = (url: string) => new URL(url, site).href;
 const canonical = absolute(localizedPath(locale, path));
-const alternates = [
-  ...locales.map((code) => ({
-    hreflang: htmlLang[code],
-    href: absolute(localizedPath(code, path)),
-  })),
-  { hreflang: "x-default", href: absolute(localizedPath(defaultLocale, path)) },
-];
+const alternates = pageAlternates(path, site);
 const shareImage = absolute("/og.png");
 // "<" is escaped so the JSON can never close the script element.
 const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll("<", "\\u003c");

@@ -15,7 +15,8 @@ código; Markdown não é formatado.
 
 ## Pastas
 - `src/pages/`: rotas, uma por idioma (`/` e `/en/`), com poucas linhas cada;
-  `tokens.css.ts` gera as variáveis CSS.
+  `tokens.css.ts` gera as variáveis CSS; `sitemap.xml.ts` e `robots.txt.ts`
+  geram o sitemap e o robots.
 - `src/views/`: a montagem de cada página, compartilhada pelos dois idiomas.
 - `src/content/`: textos do site, um YAML por idioma (`home/pt-br.yaml` e
   `home/en.yaml`); o esquema está em `src/content.config.ts`. Campo ausente
@@ -48,9 +49,11 @@ código; Markdown não é formatado.
 - Instalar: `npm ci`. Desenvolver: `npm run dev`. Build: `npm run build`
   (falha com par de cores abaixo do contraste mínimo, cor literal fora de
   `src/design/`, JavaScript no `dist/` ou IP, e-mail, porta, domínio
-  interno ou caminho de servidor no `dist/`, ou página sem metadados).
+  interno ou caminho de servidor no `dist/`, página sem metadados ou
+  sitemap e robots incoerentes com as páginas e com `SITE_INDEX`).
 - Indexação: o build gera `noindex` em todas as páginas, a menos que
-  `SITE_INDEX=true`; só o build de produção (v1.0) usa a variável.
+  `SITE_INDEX=true`; só o build de produção (v1.0) usa a variável. O
+  `robots.txt` sempre permite o rastreio, para o `noindex` ser lido.
 - Imagem de compartilhamento: `npm run og` regera `public/og.png` com Edge
   ou Chrome headless; rodar quando o visual mudar e versionar o PNG.
 - Tipos: `npm run check`. Formatação: `npm run format` e
