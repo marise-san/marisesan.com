@@ -145,12 +145,19 @@ const sectionIds = Object.keys(t.sections) as DesignSystemSection[];
           {pairs.map((pair) => (
             <tr>
               <td>
-                <span
-                  class:list={["sample", { "sample-ui": pair.level === "ui" }]}
-                  style={`color: var(--color-${pair.foreground}); background: var(--color-${pair.background}); border-color: var(--color-${pair.foreground})`}
-                >
-                  Aa
-                </span>
+                {pair.level === "ui" ? (
+                  <span
+                    class="sample sample-ui"
+                    style={`background: var(--color-${pair.background}); border-color: var(--color-${pair.foreground})`}
+                  />
+                ) : (
+                  <span
+                    class="sample"
+                    style={`color: var(--color-${pair.foreground}); background: var(--color-${pair.background}); border-color: var(--color-${pair.foreground})`}
+                  >
+                    Aa
+                  </span>
+                )}
               </td>
               <td>
                 <code>{pair.foreground}</code>
@@ -393,8 +400,13 @@ npm run build</code></pre>
     font-weight: var(--font-weight-heading);
   }
 
+  /* UI colors are for borders, so the sample is a bordered square, no text. */
   .sample.sample-ui {
+    width: var(--space-6);
+    height: var(--space-6);
+    padding: 0;
     border-width: var(--focus-width);
+    vertical-align: middle;
   }
 
   .type-scale li {
